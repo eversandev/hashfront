@@ -165,11 +165,11 @@
     height: 46px;
     width: auto;
     display: block;
+    filter: invert(1) hue-rotate(180deg);
     transition: opacity var(--t-fast);
   }
   .brand:hover img { opacity: 0.85; }
-  /* In light mode invert to keep logo readable on the lighter background */
-  [data-theme="light"] .brand img { filter: invert(1) hue-rotate(180deg); }
+  [data-theme="light"] .brand img { filter: none; }
   .footer-brand img { height: 54px; }
 
   .nav-links { display: flex; align-items: center; gap: 28px; font-size: 13px; }
@@ -887,48 +887,60 @@
   .infra-item h3 { margin-bottom: 8px; }
   .infra-item p { color: var(--fg-muted); font-size: 14px; line-height: 1.55; }
 
-  /* Venues — logos lado a lado sem bordas */
-  .venues { margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--border); }
+  /* Venues — carrossel contínuo em uma linha */
+  .venues { margin-top: 34px; padding-top: 28px; border-top: 1px solid var(--border); overflow: hidden; }
   .venues-label {
     font-family: var(--font-mono);
     font-size: 10px;
     text-transform: uppercase;
     letter-spacing: 0.15em;
     color: var(--fg-muted);
-    margin-bottom: 32px;
+    margin-bottom: 24px;
   }
-  .venues-list {
+  .venues-marquee {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+  }
+  .venues-track {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: 32px 48px;
-    row-gap: 28px;
+    width: max-content;
+    animation: venues-scroll 28s linear infinite;
   }
-  @media (max-width: 700px) {
-    .venues-list { justify-content: flex-start; gap: 24px 36px; }
-  }
-  .venue-pill {
-    background: transparent;
-    border: none;
-    padding: 0;
-    display: inline-flex;
+  .venues-group {
+    display: flex;
     align-items: center;
-    color: var(--fg-muted);
-    transition: color var(--t-fast);
-    cursor: default;
+    gap: clamp(44px, 6vw, 84px);
+    padding-right: clamp(44px, 6vw, 84px);
   }
-  .venue-pill svg {
+  .venues-marquee:hover .venues-track { animation-play-state: paused; }
+  .venue-logo {
+    display: block;
     width: auto;
-    height: 22px;
-    max-width: 100%;
-    opacity: 0.5;
-    transition: opacity var(--t-fast);
-    fill: currentColor;
+    height: 32px;
+    max-width: 150px;
+    object-fit: contain;
+    filter: grayscale(1) brightness(1.65) contrast(0.85);
+    opacity: 0.58;
+    transition: opacity var(--t-fast), filter var(--t-fast);
   }
-  .venue-pill svg text { fill: currentColor; }
-  .venue-pill:hover { color: var(--accent); }
-  .venue-pill:hover svg { opacity: 1; }
+  .venue-logo.logo-binance { height: 82px; max-width: 250px; }
+  .venue-logo.logo-bybit,
+  .venue-logo.logo-bitget { height: 100px; max-width: 170px; }
+  .venue-logo.logo-square { height: 92px; max-width: 96px; }
+  .venue-logo.logo-deribit { height: 36px; max-width: 145px; }
+  .venue-logo.logo-1token { height: 34px; max-width: 145px; }
+  .venue-logo:hover { opacity: 0.95; filter: grayscale(1) brightness(2); }
+  [data-theme="light"] .venue-logo { filter: grayscale(1) brightness(0.5) contrast(1.1); }
+  [data-theme="light"] .venue-logo:hover { filter: grayscale(1) brightness(0.2) contrast(1.2); }
+  @keyframes venues-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .venues-track { animation: none; }
+  }
 
   /* SECURITY */
   .security-grid {
@@ -1081,6 +1093,105 @@
     line-height: 1.6;
     max-width: 60ch;
   }
+
+  /* INSIGHTS */
+  .insights-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  @media (min-width: 720px) { .insights-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1080px) { .insights-grid { grid-template-columns: repeat(3, 1fr); } }
+  .insight-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    transition: border-color var(--t-fast), transform var(--t-fast);
+  }
+  .insight-card:hover { border-color: var(--border-strong); transform: translateY(-3px); }
+  .insight-cover {
+    position: relative;
+    display: flex;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    align-items: flex-end;
+    background: #090c12;
+    border-bottom: 1px solid var(--border);
+  }
+  .insight-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(1) contrast(1.04);
+    opacity: 0.82;
+    transition: filter var(--t-fast), opacity var(--t-fast), transform 500ms ease;
+  }
+  .insight-cover img.insight-logo {
+    object-fit: contain;
+    padding: clamp(34px, 5vw, 58px);
+    background: linear-gradient(135deg, #111620, #090c12 65%);
+  }
+  .insight-card:hover .insight-cover img { filter: grayscale(0.2) contrast(1.04); opacity: 0.94; transform: scale(1.025); }
+  .insight-cover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(180deg, rgba(5,8,12,0.08) 35%, rgba(5,8,12,0.88) 100%);
+  }
+  .insight-cover::after {
+    content: attr(data-index);
+    position: absolute;
+    top: 18px;
+    right: 20px;
+    z-index: 2;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: rgba(255,255,255,0.76);
+    letter-spacing: 0.12em;
+  }
+  .insight-cover-word {
+    position: absolute;
+    left: 20px;
+    bottom: 18px;
+    z-index: 2;
+    max-width: 90%;
+    font-family: var(--font-mono);
+    font-size: clamp(16px, 2vw, 22px);
+    line-height: 1.15;
+    letter-spacing: -0.04em;
+    color: #fff;
+    text-shadow: 0 1px 12px rgba(0,0,0,0.55);
+  }
+  .insight-body { display: flex; flex: 1; flex-direction: column; padding: 24px; }
+  .insight-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--fg-faint);
+  }
+  .insight-card h3 { font-size: 18px; line-height: 1.3; margin-bottom: 12px; }
+  .insight-card p { color: var(--fg-muted); font-size: 14px; line-height: 1.6; margin-bottom: 24px; }
+  .insight-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent-bright);
+  }
+  .insight-link svg { width: 14px; height: 14px; transition: transform var(--t-fast); }
+  .insight-link:hover svg { transform: translate(2px, -2px); }
 
   /* FAQ */
   .faq-list { border-top: 1px solid var(--border); }
@@ -1412,7 +1523,7 @@
 <header class="nav">
   <div class="container nav-inner">
     <a href="#top" class="brand" aria-label="HashRock">
-      <img src="data:image/jpeg;base64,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EREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERB//Z" alt="HashRock" />
+      <img src="assets/img/logo/logo.png" alt="HashRock" />
     </a>
     <nav class="nav-links">
       <a href="#performance" data-i18n="nav.performance">Performance</a>
@@ -1420,6 +1531,7 @@
       <a href="#infrastructure" data-i18n="nav.infrastructure">Infrastructure</a>
       <a href="#security" data-i18n="nav.security">Security</a>
       <a href="#sma" data-i18n="nav.sma">SMA</a>
+      <a href="#insights" data-i18n="nav.insights">Insights</a>
       <a href="#faq" data-i18n="nav.faq">FAQ</a>
       <a href="#contact" data-i18n="nav.contact">Contact</a>
     </nav>
@@ -1516,8 +1628,8 @@
           <div class="terminal-row"><span class="k" data-i18n="terminal.c4">> risk engine</span><span class="v active">ONLINE</span></div>
 
           <div class="terminal-apy">
-            <div class="terminal-apy-label" data-i18n="terminal.apyLabel">APY (estimated)</div>
-            <div class="terminal-apy-value">22.85<span>%</span></div>
+            <div class="terminal-apy-label" data-i18n="terminal.apyLabel">Accum. PnL % (Since Inception)</div>
+            <div class="terminal-apy-value">+61.96<span>%</span></div>
           </div>
 
           <div class="hash-strip">
@@ -1535,7 +1647,7 @@
   <div class="container">
     <div class="metrics reveal">
       <div class="metric">
-        <div class="metric-value">27+</div>
+        <div class="metric-value">29+</div>
         <div class="metric-label" data-i18n="metrics.m1">months track record</div>
       </div>
       <div class="metric">
@@ -1547,21 +1659,48 @@
         <div class="metric-label" data-i18n="metrics.m3">jurisdictions</div>
       </div>
       <div class="metric">
-        <div class="metric-value">1.92</div>
+        <div class="metric-value">3.56</div>
         <div class="metric-label" data-i18n="metrics.m4">historical Sharpe</div>
       </div>
       <div class="metric">
-        <div class="metric-value">0.91<span style="font-size:0.6em;color:var(--fg-muted)">%</span></div>
-        <div class="metric-label" data-i18n="metrics.m5">avg monthly volatility</div>
+        <div class="metric-value">25.15<span style="font-size:0.6em;color:var(--fg-muted)">%</span></div>
+        <div class="metric-label" data-i18n="metrics.m5">ITD (Ann.)</div>
       </div>
       <div class="metric">
-        <div class="metric-value">3.25<span style="font-size:0.6em;color:var(--fg-muted)">%</span></div>
+        <div class="metric-value">4.19<span style="font-size:0.6em;color:var(--fg-muted)">%</span></div>
         <div class="metric-label" data-i18n="metrics.m6">max drawdown</div>
       </div>
     </div>
     <p style="margin-top: 16px; font-family: var(--font-mono); font-size: 11px; color: var(--fg-faint); text-transform: uppercase; letter-spacing: 0.08em;" data-i18n="metrics.disclaimer">
       Historical data · Past performance does not guarantee future results
     </p>
+    <div class="venues reveal" id="venues">
+      <div class="venues-label" data-i18n="infra.venuesLabel">Partners and Allocators</div>
+      <div class="venues-marquee">
+        <div class="venues-track">
+          <div class="venues-group">
+            <img class="venue-logo logo-binance" src="assets/img/venues/binance.svg" alt="Binance" />
+            <img class="venue-logo logo-bybit" src="assets/img/venues/bybit.svg" alt="Bybit" />
+            <img class="venue-logo logo-bitget" src="assets/img/venues/bitget.svg" alt="Bitget" />
+            <img class="venue-logo" src="assets/img/venues/hyperliquid.png" alt="Hyperliquid" />
+            <img class="venue-logo" src="assets/img/venues/aster.svg" alt="Aster" />
+            <img class="venue-logo logo-square" src="assets/img/venues/kraken.svg" alt="Kraken" />
+            <img class="venue-logo logo-deribit" src="assets/img/venues/deribit.svg" alt="Deribit" />
+            <img class="venue-logo logo-1token" src="assets/img/venues/1token.png" alt="1Token" />
+          </div>
+          <div class="venues-group" aria-hidden="true">
+            <img class="venue-logo logo-binance" src="assets/img/venues/binance.svg" alt="" />
+            <img class="venue-logo logo-bybit" src="assets/img/venues/bybit.svg" alt="" />
+            <img class="venue-logo logo-bitget" src="assets/img/venues/bitget.svg" alt="" />
+            <img class="venue-logo" src="assets/img/venues/hyperliquid.png" alt="" />
+            <img class="venue-logo" src="assets/img/venues/aster.svg" alt="" />
+            <img class="venue-logo logo-square" src="assets/img/venues/kraken.svg" alt="" />
+            <img class="venue-logo logo-deribit" src="assets/img/venues/deribit.svg" alt="" />
+            <img class="venue-logo logo-1token" src="assets/img/venues/1token.png" alt="" />
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1586,23 +1725,23 @@
           </div>
           <div class="perf-stat">
             <div class="perf-stat-label" data-i18n="performance.s2">Historical Sharpe</div>
-            <div class="perf-stat-value">1.92</div>
+            <div class="perf-stat-value">3.56</div>
           </div>
           <div class="perf-stat">
-            <div class="perf-stat-label" data-i18n="performance.s3">Monthly volatility</div>
-            <div class="perf-stat-value">0.91%</div>
+            <div class="perf-stat-label" data-i18n="performance.s3">ITD (Ann.)</div>
+            <div class="perf-stat-value">25.15%</div>
           </div>
           <div class="perf-stat">
             <div class="perf-stat-label" data-i18n="performance.s4">Max drawdown</div>
-            <div class="perf-stat-value">3.25%</div>
+            <div class="perf-stat-value">4.19%</div>
           </div>
           <div class="perf-stat highlight">
-            <div class="perf-stat-label" data-i18n="performance.s5">APY (estimated)</div>
-            <div class="perf-stat-value">22.85%</div>
+            <div class="perf-stat-label" data-i18n="performance.s5">Accum. PnL % (Since Inception)</div>
+            <div class="perf-stat-value">+61.96%</div>
           </div>
           <div class="perf-stat">
             <div class="perf-stat-label" data-i18n="performance.s6">Period analysed</div>
-            <div class="perf-stat-value">27+ mo</div>
+            <div class="perf-stat-value">29+ mo</div>
           </div>
         </div>
       </div>
@@ -1611,9 +1750,9 @@
         <div class="chart-head">
           <div>
             <div class="chart-title">NAV · Cumulative</div>
-            <div class="chart-sub" style="margin-top:4px;">Aug 2023 — May 2026</div>
+            <div class="chart-sub" style="margin-top:4px;">Mar 2024 — Jul 2026</div>
           </div>
-          <div class="chart-pill"><span class="chart-pill-value">+58.4%</span></div>
+          <div class="chart-pill"><span class="chart-pill-value">+61.96%</span></div>
         </div>
         <svg class="chart-svg" viewBox="0 0 600 280" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
@@ -1753,18 +1892,6 @@
       </div>
     </div>
 
-    <div class="venues reveal">
-      <div class="venues-label" data-i18n="infra.venuesLabel">Supported venues</div>
-      <div class="venues-list">
-        <div class="venue-pill" title="Binance"><svg viewBox="0 0 120 28" xmlns="http://www.w3.org/2000/svg"><g transform="translate(2, 4)"><path d="M10 0 L13 3 L10 6 L7 3 Z"/><path d="M3 7 L6 10 L3 13 L0 10 Z"/><path d="M17 7 L20 10 L17 13 L14 10 Z"/><path d="M10 8 L13 11 L10 14 L7 11 Z"/><path d="M10 14 L13 17 L10 20 L7 17 Z"/></g><text x="28" y="19" font-family="'Geist', sans-serif" font-size="13" font-weight="500" letter-spacing="-0.02em">Binance</text></svg></div>
-        <div class="venue-pill" title="Bybit"><svg viewBox="0 0 100 28" xmlns="http://www.w3.org/2000/svg"><g transform="translate(2, 6)"><rect x="0" y="0" width="14" height="16" rx="2"/><rect x="3" y="3" width="8" height="3" fill="var(--bg)"/><rect x="3" y="10" width="8" height="3" fill="var(--bg)"/></g><text x="24" y="19" font-family="'Geist', sans-serif" font-size="13" font-weight="500" letter-spacing="-0.02em">Bybit</text></svg></div>
-        <div class="venue-pill" title="Bitget"><svg viewBox="0 0 100 28" xmlns="http://www.w3.org/2000/svg"><g transform="translate(2, 4)"><path d="M10 0 L19 5 L19 15 L10 20 L1 15 L1 5 Z"/><path d="M10 4 L15 7 L15 13 L10 16 L5 13 L5 7 Z" fill="var(--bg)"/></g><text x="26" y="19" font-family="'Geist', sans-serif" font-size="13" font-weight="500" letter-spacing="-0.02em">Bitget</text></svg></div>
-        <div class="venue-pill" title="Kraken"><svg viewBox="0 0 100 28" xmlns="http://www.w3.org/2000/svg"><g transform="translate(2, 4)"><rect x="9" y="0" width="2" height="20"/><rect x="4" y="6" width="2" height="14"/><rect x="14" y="6" width="2" height="14"/><rect x="0" y="11" width="2" height="9"/><rect x="18" y="11" width="2" height="9"/><rect x="0" y="18" width="20" height="2"/></g><text x="26" y="19" font-family="'Geist', sans-serif" font-size="13" font-weight="500" letter-spacing="-0.02em">Kraken</text></svg></div>
-        <div class="venue-pill" title="Gate.io"><svg viewBox="0 0 100 28" xmlns="http://www.w3.org/2000/svg"><g transform="translate(2, 4)"><path d="M10 0 A10 10 0 1 0 20 10 L10 10 Z"/></g><text x="26" y="19" font-family="'Geist', sans-serif" font-size="13" font-weight="500" letter-spacing="-0.02em">Gate.io</text></svg></div>
-        <div class="venue-pill" title="Deribit"><svg viewBox="0 0 100 28" xmlns="http://www.w3.org/2000/svg"><g transform="translate(2, 4)"><path d="M0 10 A10 10 0 0 1 20 10 L16 10 A6 6 0 0 0 4 10 Z"/><circle cx="10" cy="10" r="3"/></g><text x="26" y="19" font-family="'Geist', sans-serif" font-size="13" font-weight="500" letter-spacing="-0.02em">Deribit</text></svg></div>
-        <div class="venue-pill" title="Hyperliquid"><svg viewBox="0 0 120 28" xmlns="http://www.w3.org/2000/svg"><g transform="translate(2, 6)"><path d="M0 0 L0 16 L3 16 L3 9 L11 9 L11 16 L14 16 L14 0 L11 0 L11 6 L3 6 L3 0 Z"/><path d="M16 8 Q20 4 24 8 T32 8" stroke="currentColor" stroke-width="1.5" fill="none"/></g><text x="52" y="19" font-family="'Geist', sans-serif" font-size="13" font-weight="500" letter-spacing="-0.02em">Hyperliquid</text></svg></div>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -1848,11 +1975,87 @@
   </div>
 </section>
 
+<section id="insights">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-head-meta">
+        <div class="eyebrow" data-i18n="insights.eyebrow">INSIGHTS · 006</div>
+      </div>
+      <div>
+        <h2 data-i18n="insights.title">Research and company updates.</h2>
+        <p class="lede" style="margin-top: 24px;" data-i18n="insights.subtitle">Perspectives on systematic digital asset strategies, institutional infrastructure and market-neutral execution.</p>
+      </div>
+    </div>
+
+    <div class="insights-grid">
+      <article class="insight-card reveal">
+        <div class="insight-cover" data-index="01 / 06"><img src="assets/img/insights/1index-listed.jpg" alt="HashRock listed on 1Index" loading="lazy"><span class="insight-cover-word" data-i18n="insights.p1tag">HASHROCK / UPDATE</span></div>
+        <div class="insight-body">
+          <div class="insight-meta"><span>LinkedIn</span><time datetime="2026-08-12">12 Aug 2026</time></div>
+          <h3 data-i18n="insights.p1title">HashRock Listed on 1Index</h3>
+          <p data-i18n="insights.p1summary">HashRock joins 1Index with API-verified performance data, supporting more transparent manager discovery for institutional digital asset allocators.</p>
+          <a class="insight-link" href="https://www.linkedin.com/posts/hashrocktrade_glad-to-see-hashrock-listed-among-the-activity-7493362864553009152-lu39" target="_blank" rel="noopener noreferrer"><span data-i18n="insights.read">View on LinkedIn</span><svg viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M6 4h6v6" stroke="currentColor" stroke-width="1.4"/></svg></a>
+        </div>
+      </article>
+
+      <article class="insight-card reveal">
+        <div class="insight-cover" data-index="02 / 06"><img src="assets/img/insights/market-neutral.jpg" alt="Market-neutral crypto strategy" loading="lazy"><span class="insight-cover-word" data-i18n="insights.p2tag">MARKET NEUTRAL</span></div>
+        <div class="insight-body">
+          <div class="insight-meta"><span>LinkedIn</span><time datetime="2026-08-03">03 Aug 2026</time></div>
+          <h3 data-i18n="insights.p2title">Market-Neutral Crypto Explained</h3>
+          <p data-i18n="insights.p2summary">How funding-rate arbitrage, basis trading and cash-and-carry can target returns without depending on market direction.</p>
+          <a class="insight-link" href="https://www.linkedin.com/posts/hashrocktrade_market-neutral-crypto-explained-funding-activity-7490071167202955264-bjmv" target="_blank" rel="noopener noreferrer"><span data-i18n="insights.read">View on LinkedIn</span><svg viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M6 4h6v6" stroke="currentColor" stroke-width="1.4"/></svg></a>
+        </div>
+      </article>
+
+      <article class="insight-card reveal">
+        <div class="insight-cover" data-index="03 / 06"><img src="assets/img/insights/tradfi-perpetual.jpg" alt="TradFi perpetual arbitrage research" loading="lazy"><span class="insight-cover-word" data-i18n="insights.p3tag">TRADFI / PERPETUALS</span></div>
+        <div class="insight-body">
+          <div class="insight-meta"><span>LinkedIn</span><time datetime="2026-07-22">22 Jul 2026</time></div>
+          <h3 data-i18n="insights.p3title">TradFi Perpetual Arbitrage</h3>
+          <p data-i18n="insights.p3summary">How HashRock applies crypto-native market-neutral techniques to tokenised equities and equity-linked perpetual markets.</p>
+          <a class="insight-link" href="https://www.linkedin.com/posts/hashrocktrade_tradfi-perpetual-arbitrage-activity-7485692687837360129-cxiB" target="_blank" rel="noopener noreferrer"><span data-i18n="insights.read">View on LinkedIn</span><svg viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M6 4h6v6" stroke="currentColor" stroke-width="1.4"/></svg></a>
+        </div>
+      </article>
+
+      <article class="insight-card reveal">
+        <div class="insight-cover" data-index="04 / 06"><img class="insight-logo" src="assets/img/venues/1token.png" alt="1Token institutional platform" loading="lazy"><span class="insight-cover-word" data-i18n="insights.p4tag">INSTITUTIONAL ACCESS</span></div>
+        <div class="insight-body">
+          <div class="insight-meta"><span>LinkedIn</span><time datetime="2026-07-14">14 Jul 2026</time></div>
+          <h3 data-i18n="insights.p4title">HashRock Live on 1Token Institutional Platform</h3>
+          <p data-i18n="insights.p4summary">HashRock joins 1ndex by 1Token, expanding independent performance tracking, risk analytics and transparency for institutional allocators.</p>
+          <a class="insight-link" href="https://www.linkedin.com/posts/hashrocktrade_digitalassets-institutionalinvesting-assetmanagement-activity-7482805777997619200-BKm5" target="_blank" rel="noopener noreferrer"><span data-i18n="insights.read">View on LinkedIn</span><svg viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M6 4h6v6" stroke="currentColor" stroke-width="1.4"/></svg></a>
+        </div>
+      </article>
+
+      <article class="insight-card reveal">
+        <div class="insight-cover" data-index="05 / 06"><img src="assets/img/insights/crypto-sma.jpg" alt="Crypto separately managed account" loading="lazy"><span class="insight-cover-word" data-i18n="insights.p5tag">CRYPTO SMA</span></div>
+        <div class="insight-body">
+          <div class="insight-meta"><span>LinkedIn</span><time datetime="2026-07-01">01 Jul 2026</time></div>
+          <h3 data-i18n="insights.p5title">Crypto SMA: Ownership, Transparency, Control</h3>
+          <p data-i18n="insights.p5summary">How separately managed accounts let institutional allocators access systematic strategies while retaining direct ownership and operational control.</p>
+          <a class="insight-link" href="https://www.linkedin.com/posts/hashrocktrade_crypto-sma-ownership-transparency-control-activity-7478080290670948352-kPdd" target="_blank" rel="noopener noreferrer"><span data-i18n="insights.read">View on LinkedIn</span><svg viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M6 4h6v6" stroke="currentColor" stroke-width="1.4"/></svg></a>
+        </div>
+      </article>
+
+      <article class="insight-card reveal">
+        <div class="insight-cover" data-index="06 / 06"><img src="assets/img/insights/past-performance.jpg" alt="Past performance disclosure" loading="lazy"><span class="insight-cover-word" data-i18n="insights.p6tag">RISK / DISCLOSURE</span></div>
+        <div class="insight-body">
+          <div class="insight-meta"><span>LinkedIn</span><time datetime="2026-06-09">09 Jun 2026</time></div>
+          <h3 data-i18n="insights.p6title">Past Performance Is Not Indicative of Future Results</h3>
+          <p data-i18n="insights.p6summary">Historical results are informational and should not be interpreted as investment advice or a guarantee of future outcomes.</p>
+          <a class="insight-link" href="https://www.linkedin.com/posts/hashrocktrade_past-performance-is-not-indicative-of-future-activity-7470168785291722752-WRVn" target="_blank" rel="noopener noreferrer"><span data-i18n="insights.read">View on LinkedIn</span><svg viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M6 4h6v6" stroke="currentColor" stroke-width="1.4"/></svg></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section id="faq">
   <div class="container">
     <div class="section-head reveal">
       <div class="section-head-meta">
-        <div class="eyebrow" data-i18n="faq.eyebrow">FAQ · 006</div>
+        <div class="eyebrow" data-i18n="faq.eyebrow">FAQ · 007</div>
       </div>
       <div>
         <h2 data-i18n="faq.title">Frequently asked questions.</h2>
@@ -1901,7 +2104,7 @@
   <div class="container">
     <div class="section-head reveal">
       <div class="section-head-meta">
-        <div class="eyebrow" data-i18n="contact.eyebrow">CONTACT · 007</div>
+        <div class="eyebrow" data-i18n="contact.eyebrow">CONTACT · 008</div>
       </div>
       <div>
         <h2 data-i18n="contact.title">Talk to the team.</h2>
@@ -2001,7 +2204,7 @@
     <div class="footer-top">
       <div class="footer-brand-block">
         <a href="#top" class="brand footer-brand" aria-label="HashRock">
-          <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCACMApQDASIAAhEBAxEB/8QAHQABAAICAwEBAAAAAAAAAAAAAAgJBAcDBQYBAv/EAFgQAAEDAgIEBA8KCgkCBwAAAAEAAgMEBQYRBxIhMQgTQVEJFBUWIlZhcYGRk5Sh0dIkMkJTVFVjdLGyFyM1Njc4UnWSwRgzNENicnOzwiVkJleVtNPh8P/EABkBAQEBAQEBAAAAAAAAAAAAAAAEAwEFAv/EACYRAQACAgEDBAMAAwAAAAAAAAABAgMEERIhMRMiQVEyM1IjcYH/2gAMAwEAAhEDEQA/AIZIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiIC9/hrRZfr5hWS9wGONx2wQPzBlA3nudxZehbAD8TV5udxYW2unI2Ef1zuYdznUlYYo4YmxRMayNgya1oyACt1tXrjqt4TZs3TPFUKLhRVVvq5KWsgfDNG7Vc1wyIKx1MjEmF7FiGIsulvhmdlskLRrjwrwNdoPw/NKXU9dUwNJ97kDkl9K8T7e5XZrPlHVZVst1bc6tlLQ00k8zzkGsbmpEWnQrhmllD6qWery+C7YCvfWOxWiyQcTa7fT0rcsiWMAJ75XaaNp/KeC2zWPDQUuhu70+D6i6VEreqLBrspWHPseXM5b1q0ggkEZEKcBAIyO5Ry09YJ6jXU3u3whtDVO7NrRkI3/AP2u7OrFK9VXMOabTxZqtERQKhERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREH6jY+R4Yxpc5xyAAzJK2dhfQ7fLjZqivuBFE/ii6nhceye7LMZ8wXtNA2FMLyWKC+s1a64n+sEoBEDhyAfzW3l6GDUiY6rJMueYniqKGC8ZX3Al2mpOydA15bPTP3Zg8nMVILBmkDDuKImNpasQ1ZHZU83YuHe5D4FqzhG4TbQ1sGJKKLKGpcWVOQ2Nk3g+HatQRSSQyCSKR0b2nMOaciFnGW+vaaT3h9zjrljqTfRRRsOk/GNnjbHFc3VMbdgbUgyDx55+lemp9OuIWtAmtdvkdzt1m/zKqru458sJ1rx4SIXxxDQS4gAbyVHOt05YnlYW01FboCeUtc4j0heSv+P8WXsObWXiobE7fHC4xsPgC5bdxx47uxrWnykLjDSZhjDgfE+r6bq2jZBB2Rz7p3BaGxvjq/Y1rW0nZMp3vDYaWMbydg75XjHEuJLiSTvJW4uDthBlbWPxJXRa0dO4CmBGwv5T4FNOXJsW6I7Q26K4o6n4uOhW5RYSiqqaZkl2aC+aDW2EZe9B51qSqp5qWokp6iJ0Usbi17HDIghTdWqdPGE8PT2SS+yyR0FdGcg9oA448xHKe6tc+pEV6qfD4xZ5meLI5oiLzlYiIgIuampp6kkQQyykbSGMLsvEv3PQ1kEZkmpZ42De50ZAQYyIiAiIgIsqK31ssbZI6SoexwzDmxEgriqIJqd+pNFJG7LPJ7S0+lBxIiICIiAi5IIJp36kMT5HczGkn0Lnfba9jS51HUtA3kxOCDERfSCF8QEREBEX0DNB8RZbLbXvaHNo6kg7iInEL9dS7h8hqvIu9SDCRZvUu4fIaryLvUnUu4fIaryLvUgwkWb1LuHyGq8i71L8yW6ujjc99HUta0ZkmJwAQYiIsqK31ssYkjpKh7Xbi2IkFBiouWogmp36k0Ukbss8ntLT6VxICIiAi/UTHySNjja5znHIBozJWUbXcACTRVWz6F3qQYaL6QQcjvWUy2172BzaOpc0jMEROIIQYiLN6l3D5DVeRd6k6l3D5DVeRd6kGEizepdw+Q1XkXepOpdw+Q1XkXepBhIsx1tr2tLnUVSAN5MLliEZIPiIiAiyYKGrnZrw008jedkZI9C5Opdw+Q1XkXepBhIs3qXcPkNV5F3qTqXcPkNV5F3qQYSLLfba9jS51FUgDeTE5YpBCD4iIgIuanpqioJEEMkpG/UYXZeJc/Uu4fIaryLvUgwkWb1LuHyGq8i71J1LuHyGq8i71IMJFm9S7h8hqvIu9SdS7h8hqvIu9SDCRfqRjo3lj2lrgciCMiFkQ0FZNGJIqWoew7nNiJB8KDFRctTTz07g2eGSIkZgPYW5+NcSAiIgIv3BFJNII4mOe87mtGZPgWV1LuHyGq8i71IMJF+5o3xSOjkY5j272uGRHgRBsDQbit9gxQyhmkyo65zY3g7g7PYfSpPjaM1B+N7o5GvYcnNOYPMVMDR5eOruEKC4E5vdGGv/AMw2Felo5OYmko9mnfqc2NrLBf8ADNbbJ26wkjJb3HDcVDyqhfT1MkEgLXxuLXDuhTdUUdLNodS6Sq+igZlx8rXRjcOyA/mm9TtFjWt5h4tFsBmiHGjmhwo4MiMx+OC+/gfxr8jg8sFF6OT+VPqU+2vkWwfwP41+RweWCfgfxr8jg8sE9HJ/J6lPt4KmhfPURwRjN8jg0DulTGwZZobBhqitcLcuKjGv3XHaT41GrR5YZo9KVDaK6McbBOTI0HMZtGalardGnHNpTbNvEPhIAJJyA2lRj044vlxBiN9vgk9w0L3MYBuc7cXFb+0h3M2jBd0rmuyeyncGHP4RGQ+1Q+le6SR0jzm5xJJ7qb2SYiKQa1Ofc/KIi81YIiIJgdDXjY+6Y112NdlDSZZjPllW8OGbFE3g+YgIjYCBHty/xLSPQ1fypjX/AEqP7ZVvbhi089VoBv8ADTQyTSFseTI2Fzj2XMEFZB3r4u0OHb9mf+iXLzST1J1u3/5kuXmknqQdWgXadbt/+ZLl5pJ6k63b98yXLzST1ILOuDNDEdAuCyYmEm0QZ9j/AIAondERYxmlW06jWt/6YNw/xlS44NkUsGgrBsM8T4pGWmAOY9pa5p1BsIKiT0RT9Ktp/dg++UEYEREBSD4JugJ+k2tfiDEQlgwzSSamTc2uq5N5YDyNHKRz5LXGgzRxdNJ2PaTD9A0spw4SVlRl2MMQO0nu8wVo2D8PWrCmGqGwWambT0NFEI42Ab8t5POSdpPdQY2FMHYXwpbmUNgsdBbqdjcsoYWtz7pO8nuldxqUcgLNSF2Y2jIFQr4aOnuvkvkmBMF3WWmp6R2VwrKaTJ0knxbXDkHKQo2WLSJjiy3WC5UOKru2eB4c3Xq3vacuQtJIIQWH6aeD/gbSJa53tttPar1qkw19LGGO1uTXA9+O+q48eYVu+C8V1+G75TmCtopSx4y2OHI5p5QRkQe6rL+DppTt+lPAUF0Y9kd0pwIrhTA7Y5Mvff5TvC8LwzdDTMfYTOJrJTjrhtUROq0baqEbSzuuG8eEcyCu1F+pGPjkdHI0te0kOaRkQRyFflAG9Tl4EGhfD7cG02kDEFvhr7jXOLqJs7A9sEYOQcAdmsd+ag2N4Vo3BR/V/wAI/UGINlmGmjaAY4mNGwbAAvz7j+h9CiR0QGpx9DdcNssEl6itBhlMjqDjA0zZtyDizbnq7ge6oq9PaS/luLfKVKC2H3H9D6E9x/Q+hVPdPaS/luLfKVKdPaS/luLfKVKC2H3H9D6F5LTP0p+CTFmXE59R6rm+Lcqy+ntJfy3FvlKlddcsQYwYJKO43y+gPaWyQz1Uo1geQtcdyDouXwK1Tg7QwnQlhMmJn5PZ8HulVVjerWODr+hLCf7uZ9pQRB6IoxjNLdo1GtbnaG7hl/eOUZFKnohNquddpXtMlHb6upYLS0F0UDngHXdszAUaut2//Mly80k9SDq0Xadbt/8AmS5eaSepOt2//Mly80k9SDYHBPa12n/CYcAR063YQrOa+CHpCf8AFM/qnfBHMVWtwVrLeKbT1hWaotVdDG2taXPfTva0d8kKy2v/ALBP/pO+woKgb0P/ABRXDk6dk++VbLo/gh6xMP8A4pn5Mpvgj4pqqavf50V/12T75VtOj/8AMOwfuum/2moO1c2lacnNhB5jkvnuP6H0KvrhuYhv9u0811Nb75c6SAUcJEcFW9jQey5AclpDrvxb20Xvz+X2kFunuP6H0J7j+h9CqL678W9tF78/l9pOu/FvbRe/P5faQW7NjpZAQ1kThy5AFR74V2gbDuKsIXDEtgtkFDiKiidPrwMDBUtAzLXgbzzHeo7cC3GmK5NPtltVRf7jVUVeyeOohqKh0jXBsL3jY4nIgtG0KwTEIBsNwBGYNLJ90oKdyNuSmpwP+DvZajD1JjvG9vjr5qoCSgop25xsZyPc07HE8xUNaljXXaVmWQM5Gz/MrecJU0NHha101OwMijpImtaOQaoQZVPRUFFTMggpqeCFgya1rA1oHcX69x/Q+hQF4b+kXF34Z67DVHe62htlrihbFDSzOiDnPja9znFpBJ7LLvBaF678W9tF78/l9pBbp7j+h9Ce4/ofQqi+u/FvbRe/P5faTrvxb20Xvz+X2kFuojpJAWhkLucZArTPCA4PeE9Idjqqq2W+mteJGML6ergjDBK4DYyQD3wO7M7QoJ6NNJWOLDja111Hia6SO6ZjY+OeqfIx7S4AgtcSNxVqVFM6eghqCADJE15HNmM0FPF2oKq13Opt1bE6KpppXRSscNrXNORC3zwP9BsGk27VF/xEHjDtukDHRNJaaqXfqZ/sgbTlzheR4WVNDS8IDFbIIwxrq0yEAcrhmfSVNPgPUsNPwe7O+Jga6eeeWQgb3a2WfiAQbZw9huwYdtzKCy2iit9LGMmxwQtY0DwBZ/uP6H0KL3RAMdYjw5Y7JZLFcZrfFcHPfUyQPLZHBu5usNoHeULOu/FvbRe/P5faQW6e4/ofQnuP6H0Kovrvxb20Xvz+X2k678W9tF78/l9pBbp7j+h9CHpPL+59CqL678W9tF78/l9pOvDFvbRe/P5faQen4R+r+HXFupq6vVA5ZbvehT54I0MR4PmFCY2EmkPwf8RVZFRUT1VU6oqZpJ5pHZvkkcXOceck7SrO+CL+r3hT6p/yKCOHRIWMZjHCuoxrc6KfPIZfCYonKWfRJPzxwp9Sn++xRbpbNd6qBs9Na66eJ3vXx073NPhAyQYC5KaCapqI6eCN0ksjg1jGjMuJ3ABdh1u375luXmknqUwOBToFdStg0h4yt5bMeytdHOzIsHxrweXmCD3nBB0FU2ALAzE+IqVkmJrhEOxeM+k4jtDB/iO8nvDkWxNOukiw6LcFz3q4Milq3gsoqXZrTScg73OV6bH2K7NgnCldiS+1TaeipI9Y5nsnu+Cxo5XE7AFWFpw0m3rShjOovdzkdHStJZR0od2MEfIO/wA5QebxtiS6YvxXccS3mYS19fLxkrgMgNgAaByAAADuBF0yICkjwbKh0uBponboqtwHeyBUblJng7UT6TAPGvGXTFQ6Qd7ID+Sr0v2MNn8GyVH3TlCI9KtrkG+RsRPgcpBKOmneviZpRpXPJ1aVkRfl381Zufr/AOptf8kh6b+zx/5B9i5FreHTJgxsLGmWtzDQD+IHrX7/AAy4L+NrvID1rX18f9Pj0r/TYq+HcVrv8MuC/ja7yA9a+HTLgvI/ja7yA9aevj/o9K/08NhLL+kNV5/HSZfwLf6jFhm/Us2m2K707ndLVFUQ0uGRyc3LapOrLUmJi3H20zxxMf6eB0+a/wCDis1f22Z97NRbUv8ASXbTdcDXWkaAXGnc9vfaM/5KILgWuLTsIORUu9HviW2tPtfERFEpEREEwuhq/lTGv+lR/bKppz8VxR47V1OXW3KFnQ1fypjX/So/tlW9+GHVVVHoDv8AUUdRNTzNDNWSJ5Y4dlyEbUG0s7Zz0vjamds56XxtVRpxVifP84rv57J7SddWJ+2K7+eye0gtyztnPS+NqZ2znpfG1VG9dWJ+2K7+eye0nXViftiu/nsntILfYtTi28Xq6mWzV3ZKBHRFP0q2n92D75Ut+DdPPU6C8HT1M0k00lpgc+SRxc5x1BtJO0qJHRFP0q2n92D75QRgWXZ7dWXe6Utst1O+oq6qVsUMTBmXuccgAsRTe4CuhYW6jZpLxLSDpudpbaYJG7YmHYZiOc7h3MzyhBuTgz6J6PRZgOGjkZHJeawCW4TgbS/L3gPMNy83wwdMkWjnBxstoqGnEd2jcyENO2ni3OlPMeQd3M8i2fpWxxaNHuCq7Et3la2OnYeKiz7KaT4LG90lVa6SMYXfHmMq/E97lL6qrkzDQc2xMHvWN7gH8zyoOgnlknnfNK9z5HuLnOJzJJ3lJIZYwC+N7Q7cSCM1vngQ4AsGOdJ1S/EMEdXS2um6ZbSvPYyv1shrDlA35Ka+lPRZgfFOB7ha6zD9tp9Wme6nngp2RPgeGktILQNmzduQV4cH/SdctFuPaa9UznSUEpEVfTZ7JYidvhG8d1Wg4ZvdsxLYKO92iqZVUFbC2WGRu5zSPt5wqgbjAKWvqKYO1xFK5gdz5EjNSa4D2mg4XvbcA4iq9WzV8mdDK87Kac729xrvQe+g+8ODQucM3p+PsPUpFpr5Mq2KNuynmPwu413299RcVw+JLLbMSWCsst3pmVdBWwuimjduc0j0HmKq94QOjC5aLMfVVkqOMmt8hMtvqi3ZNCTsz/xDcRzhBrob1O7gO6YLFVYHpsBXquhorpbyW0vHPDRPETmACeUbslBFdlZ7NfLkHTWm13CsETsnPpad8moe+0HIoLfJKigmaNeaneN4zc0r8Z2znpfG1VUNp9KTWhrYMYtaNgAZVZBfeI0qfE4y/hqkFq2ds56XxtTO2c9L42qqniNKnxOMv4apOI0qfE4y/hqkFrEbLfI7VYKdx5hqleM0w6K8LaR8L1NrutvgbUmM9K1bIwJIH5bHA9/k5VBLQRBpa/C3hwxR4rawVrOOM4nEfFfD1tfscsudWVO94UFO9+tlRZb7XWirAFRRVElPKBu1mOLT6QrSuDr+hLCf7uZ9pVaumj9L+MP33Wf7zlZVwdf0JYT/AHcz7Sg9vUmj1x0wYdbLZrkZ5eFcWds56XxtUIOiDXq8W7StaYrfda6kjdaWuLIKh7ATru25AhRs66sT9sV389k9pBblnbOel8bUztnPS+NqqN66sT9sV389k9pOurE/bFd/PZPaQW6Qmg41vFGn1+TVLc1yXD+wz/6bvsKrW4LGIb/V6ecK09Ve7lPC+saHRyVcjmuHdBORVlNf/YJ/9J32FBUDe/zor/rsn3yradH/AOYdg/ddN/tNVS17/Oiv+uyffKtp0f8A5h2D9103+01BX5w6hnwhK8f9nB/yW18JcDfDl6wtarvLi26xyVtHFUOY2JmTS9gcQNm7atUcOo5cISvP/Zwf8lsrCfDNo7Lhi12d+Ap5nUVJFTmQXINDyxgbnlxezPJB6H+hJhntxu/ko/Un9CTDPbjd/JR+pYP9OCh/8vaj/wBUH/xrb2gLhBYW0rzTW2CmmtF5iGv0nPIH8Y3nY4Za2XKMgUHUaFODHhfRrjSHFUV4r7nW08b207Z2ta2MuaWl2zeciR4VtjSXfaHDeA7zebjK2Knp6OQuLjlmdUgBehlLxE4xBpfkdUOOQJ5M1X5wq8W6a8TXqow1iDDFZa7RSSEsp6CCSWGYDc8ygdn6MuZBHVsnG3ES5Za8utl33Zq4HD/5At/1WP7oVPMB1J2OdmNVwJ8auAwnUw1eF7XUQPD45KSJzXDlGqEFcnDZ/WQxL3qb/wBvGtLKSfDf0e4uGmqvxHS2OurbZdIoXQz00DpWtcyNrHNdqg5HNue3kK0R1oYr7Wrz5hL7KDo0XedaGK+1q8+YS+ynWhivtavPmEvsoMTDP5x2363F98K3u0fkal+rs+6FVho30cY3vuNrVQUWGboHmqjc58tK+ONjQ4Euc5wAAyCtUooXQUENO4gujiawkcpAyQVk8Lz9YPFP1kfdCmpwKP1d8P8A+ab/AHCoTcLOohqeEBit8Ege1taWEj9poyI8YU0+A/Uw1HB6szInhxgmniky5Ha+eXiIQaf6JJ/aMK/5JftUNlO7ogeB8R4hsljvdjttRcYaBz2VMdPGXyMDtztUbSO8oW9aGK+1q8+YS+yg6NF3nWhivtavPmEvsp1oYr7Wrz5hL7KDo0XedaGK+1q8+YS+ynWhivtavPmEvsoOkb74d9Wf8EX9XvCn1T/kVWJUQT0tS6nqYZIZo3ZPjkaWuaeYg7QrO+CL+r3hT6p/yKCOfRIvzzwn9Tn++xb74IJoP6P+GuNNPr8S7PWLc/fFaD6JJ+eOFPqU/wB9ii/R4gvtFTtpqO9XGnhZ72OKqexo7wByQW8Z2znpfG1ZjNXUAZlq5bMtyqB66sT9sV389k9pSe4HnCHq6C6RYIx3c5aiiqXBtBX1Mms6F53Me47S0853IO46IhZscz9Srsyd0+EYW6hhiB/E1Bz7OTnzGQB5MjzqGCuIxBaLbiGyVVoutLHV0NZEY5onjMOaf/2wquLhB6A8T6PsWzCz2uvu1hqHl9JU08DpCwH4Dw0HIjn5UGlEXPXUlVQ1T6WtppqaojyD4pWFj25jPaDtGwog5rHbai7Xamt1KwulnkDBkM8szvUxsP22G0WaltsA7CCMN761RwdMKUTLecSTSRT1MnYxMBzMIBOefMStzL1dPF016p+UOxk6p4+nx7g1hc45ADMqIGkm6C841ude0gsfLqsy5gMv5KROmfFAw1g+UxPArKsmGAcozG13g/moquJcSScyd6y3snij71qebPiIv3HDLJ/Vxvf/AJWkrz1b8IuZ1LUtGbqeUDusK4iCDkQg5aKd9LWQ1MZyfE8PHgKmXhq5xXmw0dzhcC2eIO2HceUeNQuW/eDbiUT26fDtQ/s4DxkGZ3tJOYVulk6b9M/KfZpzXn6bjkY2SN0bhm1wII7iiZpXw7LhzGFXAWkQTPdLA7LYWk5+hS1WvtOOFoMQYXNU0xx1dFm+N7jlm3La3NV7WL1KdvMJ8F+myLyL6RkSF8XjvQEREEvuhtTQw3PGnGysZnDSZazgM9sq3fwy6qmk4PuIGsqInOIjyAeCffKtuirq2hc51HV1FMXDJxilczPv5FctVd7rVQmGpuVZNGd7JJ3uafASgwjvXxEQECIgtL4NFXSs0DYMa+oia4WiAEF4zHYBRQ6IfLFLpTtJikY8C2Da1wPwyo5U95u9PC2GC6V0UbBk1jKh7QB3ACsesrKqtlEtXUzVDwMg6WQvOXNmUG5eCVopj0i44FbdnMjsNre2Sq13Aca7e2MfzVjjKy0263hramkpqWmi2APa1sbGj0AAKoGiuNfQtc2jramnDjm4RSuZn38iueS+XmSN0cl2r3scMnNdUvII5iM0G3eFpphm0mY1fRW6Zww9bXmOkYDslduMh7/J3FpFEQes0U4+v2jjF0GI7BK1s8YLZIn7WSsO9rhzLd+kjhfYpxNhKosdqslLZ5KuIxVFSyQvdqkZODc92fOoyIg+ucXOLnEkk5klfYpHxSNkjcWvaQWuB2gjlX5RBYfwNtNMOOMJjDd/rGC/2qIDWkdkaiEbA7byjYCvbcInR3ZNKWAp7VJUU0dzpwZaCo1xmyTL3ufMdyrApKqpo5uOpaiWCQDLXjeWnxhZvV++fPFx86k9aDgvdtq7Pdqq110ZjqaWV0UreZwORU1+h0PpG4BxH0w6EO6pNy1yM8uLbzqD8skksjpJXue9xzc5xzJPdK56K43Cha5tHW1NO1xzcIpnMB7+RQXA8bbPjKX+JqcbbPjKX+JqqH6v3z54uPnUnrTq/fPni4+dSetBbxxts+Mpf4mpxts+Mpf4mqofq/fPni4+dSetOr98+eLj51J60FvLKi3MdrMmpmnnDmrxWmHSvhTRzhepudzuNPJVcWelaNkgMk78tgAHd5eRVd9X7588XHzqT1rBqqmoqpTLUzyzSHe6R5cfGUGTfbnUXm+V13qyDUVtRJUSkbi97i4+kq0Tg8VlKzQphRrqmEEW9mYLxzlVWrPgvV3ghbDBdK6KNoyaxlQ8Ad4AoJF9ERlim0tWh0UjHgWloJac/wC8coyrnrKyqrZRLV1M1Q8DIOlkLzl3yuBAREQbT4KD2R6fsKOe5rWitbmScgrNq6to+kZ/dUP9U7+8HMVT1BNLBM2aCR8UjDm17HFpB7hCzjf74QQbxcCDv91P9aD7eiDieuIOzpyT75VsOAa2kGBLADUw59TKb4Y+KaqjCSSSSSTtzXYR329RxtjZdq9rGgBrRUvAA5t6DcnDokjl4QFe6N7Xt6Tg2tOY+EtFLlqqmoq5jNUzyzyHe+R5c4+EriQF2mFb9c8M3+kvlnqn01bSSCSKRhyII5O8urRBZxwfdOmGdJeHIG1FdTUOIImBtXRSPDSXDe9me9p9C2PiKot8ljry6amcelpMs3NPwSqgopHxPD43uY5pzDmnIg99Z5vt6LS03e4FpGRBqX5ZeNBjXDLp+oy3ca77SppcD7hDWWPDlHgXGtwZRVNIBFQ1kzso5GcjHHkI5OdQlRBcWyvtdVC2RlXSzRuGbSJGkFfOMtf7dL42qoOmu91pohFTXKshjG5sc72geAFcvV++fPFx86k9aC3fjLX+3S+NqcZa/wBul8bVUR1fvnzxcfOpPWnV++fPFx86k9aC3mOotsZLmTUzO6HNC1DwgOEBhXRzYqmnt9dTXPET2FtNSQvD+LeRsfJluaN/dyVcTr7entLXXe4OB3g1LyD6V17nFxJcSSdpJ5UGVd7hVXW6VNyrpXTVNVK6WV7jtc5xzJW++B7pyp9Gl1qMPYjc/reuMgfxoGfSs27Xy/ZI2HvAqPKILgbLiTD99t0dda7tQ1tLK3Nr4pmuBCyeMtf7dL42qn+juFdRZ9KVlRT57+KlczPxFZPV++fPFx86k9aC3fjLX+3S+NqcZa/26XxtVRHV++fPFx86k9adX7588XHzqT1oLd+Mtf7dL42oZLX+3S+NqqI6v3z54uPnUnrTq/fPnm4+dSetB6/hHGM6dMWmItLOqBy1d3vQp78EirpY+D7hRr6iJrhSbQXgEdkVWTNLJNK6WaR8kjjm5znEknukrLprxdqaFsNPc62GJvvWR1D2tHgBQSh6I9NFNjDCpikY8Cinz1XA5dkxRQWRW1tZWva+sqp6hzRkDLIXkDwlY6Av0xzmPD2khwOYI5F+UQTj4IfCLobhaafBOO7kynr6ZojoK6d2TZ2cjHOPwhuHOO8pUmtt08YPTVNIxwzB4xpBVOaz4L1d4IxHDdK6Ng3NZUPAHgBQbR4ZpiPCVxaYCwx61JlqZZf2SHmRajqZ5qmd09RLJNK/3z3uLnHvk7UQd3grFl1wrc21dvmdxZI42Eu7GQcxUmMLY9sN9w/Ndo6lsPSzC6piecnR5DM98KJC/ccskbXtZI5oeMnAHLMd1UYdi2Lt8MsmGLvU6TMVVGL8TSVI1zTRkx00e/JufNzld3gnRFiG+tZVV4Fso3DMPkGb3DuNzz8a7Xg5SYckvFRS3ClYboQH00km1pA3gcme5SGVGDXjL/kvPLHJlnH7aw8FhvRRhK0RsM1ELhM3fJUAOBPe3L2NLarZSsDKagpomjcGRALMX4klijGckjGd85K+tK18Qmm1reZfh9JSvbqvp4nDmLAV0V7wPha8McKyzUmuf7xkYa4eELvI6ulkOTKiJx5g8Ln3rs1rby5EzDQuNtCVVA2Srw1U9MtG3paXIO8Ds8itYWetueE8SwVnFSQVVJKC+J+bScjtae4VMlad4RcmGY7axlTCH3l4/EuZsLRzu7ih2NatY66zxwpxZptPTbu9dcdJeGaLC8F7fVh/TDM4qdu2Rzsvekcm3lWgdIGkC84tqS2WR1NQtcTHTMcdXw85XkCSQASchuXxS5dm+SOPhtTDWncREU7YREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERBk22tqbdXRVtJK6KaJwc1zTkQVJ3DOkuw1eDo7xcq2KnmjGpPFrDX1xzDPM5qLK+5nLLM5cy2w57YueGeTFF/Lb+M9Ndyq5ZKbD0DaSnzyE0gzkI59+QWtbliW/XGRz6y7VkpO8GU5eJdSi+b5r3nvLtcda+IZkF0uUDw+GvqY3DlbKQva4P0r4lskzGVc5uFJmA5kxJdl3CtfIuVyWrPMS7asW8wk9V6WsODCL7xTS61VlqtpHEcYH90c3dUcsRXmuvt1muVwmMk0pzO3YBzDuLrkX3lz2y8cvnHiingREWLQREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERB//Z" alt="HashRock" />
+          <img src="assets/img/logo/logo.png" alt="HashRock" />
         </a>
         <p class="footer-tagline" data-i18n="footer.tagline">Systematic Crypto Strategies</p>
         <p class="footer-address">7345 W Sand Lake Road, Suite 210, Orlando, FL 32819</p>
@@ -2032,6 +2235,7 @@
         <ul>
           <li><a href="#performance" data-i18n="nav.performance">Performance</a></li>
           <li><a href="#strategy" data-i18n="nav.strategy">Strategy</a></li>
+          <li><a href="#insights" data-i18n="nav.insights">Insights</a></li>
           <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
         </ul>
       </div>
@@ -2071,7 +2275,7 @@
 const I18N = {
   en: {
     meta: { title: "HashRock | Systematic Crypto Strategies", description: "HashRock is a systematic crypto trading firm focused on quantitative strategies, SMA model, delta-neutral arbitrage, and institutional infrastructure for digital assets." },
-    nav: { performance: "Performance", strategy: "Strategy", infrastructure: "Infrastructure", security: "Security", sma: "SMA", faq: "FAQ", contact: "Contact", login: "Login", cta: "Contact us" },
+    nav: { performance: "Performance", strategy: "Strategy", infrastructure: "Infrastructure", security: "Security", sma: "SMA", insights: "Insights", faq: "FAQ", contact: "Contact", login: "Login", cta: "Contact us" },
     hero: {
       badge: "CRYPTO ARBITRAGE · MARKET-NEUTRAL · SMA",
       title: "Professional access to market-neutral strategies in digital assets.",
@@ -2090,19 +2294,19 @@ const I18N = {
       c3: "> inefficiency capture", c3v: "ACTIVE",
       c4: "> risk engine",
       monitoring: "MONITORING",
-      apyLabel: "APY (estimated)"
+      apyLabel: "Accum. PnL % (Since Inception)"
     },
     metrics: {
       m1: "months track record", m2: "active SMAs", m3: "jurisdictions",
-      m4: "historical Sharpe", m5: "avg monthly volatility", m6: "max drawdown",
+      m4: "historical Sharpe", m5: "ITD (Ann.)", m6: "max drawdown",
       disclaimer: "Historical data · Past performance does not guarantee future results"
     },
     performance: {
       eyebrow: "PERFORMANCE · 001",
       title: "Verifiable historical performance.",
       subtitle: "Systematic strategies operated across multiple market cycles, with focus on risk control, automated execution and reduced directional exposure.",
-      s1: "Avg monthly return", s2: "Historical Sharpe", s3: "Monthly volatility",
-      s4: "Max drawdown", s5: "APY (estimated)", s6: "Period analysed"
+      s1: "Avg monthly return", s2: "Historical Sharpe", s3: "ITD (Ann.)",
+      s4: "Max drawdown", s5: "Accum. PnL % (Since Inception)", s6: "Period analysed"
     },
     strategy: {
       eyebrow: "STRATEGY · 002",
@@ -2125,7 +2329,7 @@ const I18N = {
       c4t: "Exposure control", c4d: "Notional limits, per-trade risk caps and contingency policies.",
       c5t: "Operational reporting", c5d: "Execution, event and risk metric transparency for governance.",
       c6t: "Infrastructure redundancy", c6d: "Multiple resilience layers and fallback paths for operational continuity.",
-      venuesLabel: "Supported venues"
+      venuesLabel: "Partners and Allocators"
     },
     security: {
       eyebrow: "SECURITY · 004",
@@ -2149,8 +2353,20 @@ const I18N = {
       s3t: "Strategy activation", s3d: "HashRock configures parameters, risk limits and execution infrastructure tailored to the mandate.",
       s4t: "Monitoring & reporting", s4d: "Continuous oversight of performance, exposure, risk metrics and trading operations with transparent reporting."
     },
+    insights: {
+      eyebrow: "INSIGHTS · 006",
+      title: "Research and company updates.",
+      subtitle: "Perspectives on systematic digital asset strategies, institutional infrastructure and market-neutral execution.",
+      read: "View on LinkedIn",
+      p1tag: "HASHROCK / UPDATE", p1title: "HashRock Listed on 1Index", p1summary: "HashRock joins 1Index with API-verified performance data, supporting more transparent manager discovery for institutional digital asset allocators.",
+      p2tag: "MARKET NEUTRAL", p2title: "Market-Neutral Crypto Explained", p2summary: "How funding-rate arbitrage, basis trading and cash-and-carry can target returns without depending on market direction.",
+      p3tag: "TRADFI / PERPETUALS", p3title: "TradFi Perpetual Arbitrage", p3summary: "How HashRock applies crypto-native market-neutral techniques to tokenised equities and equity-linked perpetual markets.",
+      p4tag: "INSTITUTIONAL ACCESS", p4title: "HashRock Live on 1Token Institutional Platform", p4summary: "HashRock joins 1ndex by 1Token, expanding independent performance tracking, risk analytics and transparency for institutional allocators.",
+      p5tag: "CRYPTO SMA", p5title: "Crypto SMA: Ownership, Transparency, Control", p5summary: "How separately managed accounts let institutional allocators access systematic strategies while retaining direct ownership and operational control.",
+      p6tag: "RISK / DISCLOSURE", p6title: "Past Performance Is Not Indicative of Future Results", p6summary: "Historical results are informational and should not be interpreted as investment advice or a guarantee of future outcomes."
+    },
     faq: {
-      eyebrow: "FAQ · 006",
+      eyebrow: "FAQ · 007",
       title: "Frequently asked questions.",
       subtitle: "Common questions from institutional investors evaluating HashRock. For anything else, contact us directly.",
       q1: "How is custody handled under the SMA model?",
@@ -2171,7 +2387,7 @@ const I18N = {
       a8: "HashRock operates across three jurisdictions and structures each engagement according to the applicable regulatory framework. Regulatory status, licensing and counterparty arrangements are reviewed in detail during onboarding."
     },
     contact: {
-      eyebrow: "CONTACT · 007",
+      eyebrow: "CONTACT · 008",
       title: "Talk to the team.",
       subtitle: "Tell us about your structure and interest. Our team will evaluate the best path for an institutional conversation.",
       name: "Name", email: "Email", company: "Company", country: "Country",
@@ -2200,7 +2416,7 @@ const I18N = {
   },
   pt: {
     meta: { title: "HashRock | Estratégias Sistemáticas em Cripto", description: "HashRock é uma systematic crypto trading firm focada em estratégias quantitativas, modelo SMA, arbitragem delta-neutral e infraestrutura institucional para ativos digitais." },
-    nav: { performance: "Performance", strategy: "Estratégia", infrastructure: "Infraestrutura", security: "Segurança", sma: "SMA", faq: "FAQ", contact: "Contato", login: "Login", cta: "Fale conosco" },
+    nav: { performance: "Performance", strategy: "Estratégia", infrastructure: "Infraestrutura", security: "Segurança", sma: "SMA", insights: "Insights", faq: "FAQ", contact: "Contato", login: "Login", cta: "Fale conosco" },
     hero: {
       badge: "ARBITRAGEM CRIPTO · MARKET-NEUTRAL · SMA",
       title: "Acesso profissional a estratégias market-neutral em ativos digitais.",
@@ -2219,19 +2435,19 @@ const I18N = {
       c3: "> captura de ineficiências", c3v: "ATIVO",
       c4: "> risk engine",
       monitoring: "MONITORANDO",
-      apyLabel: "APY (estimado)"
+      apyLabel: "PnL acum. % (desde o início)"
     },
     metrics: {
       m1: "meses · track record", m2: "SMAs ativos", m3: "jurisdições",
-      m4: "Sharpe histórico", m5: "volatilidade média mensal", m6: "drawdown máximo",
+      m4: "Sharpe histórico", m5: "ITD (Anual.)", m6: "drawdown máximo",
       disclaimer: "Dados históricos · Performance passada não representa garantia de resultados futuros"
     },
     performance: {
       eyebrow: "PERFORMANCE · 001",
       title: "Performance histórica verificável.",
       subtitle: "Estratégias sistemáticas operadas em múltiplos ciclos de mercado, com foco em controle de risco, execução automatizada e exposição direcional reduzida.",
-      s1: "Retorno médio mensal", s2: "Sharpe histórico", s3: "Volatilidade média mensal",
-      s4: "Drawdown máximo", s5: "APY anualizado (estim.)", s6: "Período analisado"
+      s1: "Retorno médio mensal", s2: "Sharpe histórico", s3: "ITD (Anual.)",
+      s4: "Drawdown máximo", s5: "PnL acum. % (desde o início)", s6: "Período analisado"
     },
     strategy: {
       eyebrow: "ESTRATÉGIA · 002",
@@ -2254,7 +2470,7 @@ const I18N = {
       c4t: "Controle de exposição", c4d: "Limites de notional, risco por trade e políticas de contingência.",
       c5t: "Relatórios operacionais", c5d: "Transparência de execução, eventos e métricas para governança.",
       c6t: "Redundância de infraestrutura", c6d: "Camadas de resiliência e fallback para continuidade operacional.",
-      venuesLabel: "Venues suportadas"
+      venuesLabel: "Parceiros e Alocadores"
     },
     security: {
       eyebrow: "SEGURANÇA · 004",
@@ -2278,8 +2494,20 @@ const I18N = {
       s3t: "Ativação da estratégia", s3d: "A HashRock configura parâmetros, limites de risco e infraestrutura de execução.",
       s4t: "Monitoramento e reporting", s4d: "Acompanhamento contínuo de performance, exposição, risco e operações."
     },
+    insights: {
+      eyebrow: "INSIGHTS · 006",
+      title: "Pesquisas e atualizações da empresa.",
+      subtitle: "Perspectivas sobre estratégias sistemáticas de ativos digitais, infraestrutura institucional e execução market-neutral.",
+      read: "Ver no LinkedIn",
+      p1tag: "HASHROCK / ATUALIZAÇÃO", p1title: "HashRock listada na 1Index", p1summary: "A HashRock passa a integrar a 1Index com dados de performance verificados via API, contribuindo para uma descoberta mais transparente de gestores por alocadores institucionais de ativos digitais.",
+      p2tag: "MARKET NEUTRAL", p2title: "Cripto Market-Neutral Explicado", p2summary: "Como arbitragem de funding rate, negociação de basis e cash-and-carry podem buscar retornos sem depender da direção do mercado.",
+      p3tag: "TRADFI / PERPÉTUOS", p3title: "Arbitragem de Perpétuos TradFi", p3summary: "Como a HashRock aplica técnicas market-neutral nativas de cripto a ações tokenizadas e mercados de perpétuos vinculados a ações.",
+      p4tag: "ACESSO INSTITUCIONAL", p4title: "HashRock disponível na plataforma institucional da 1Token", p4summary: "A HashRock passa a integrar a 1ndex da 1Token, ampliando o acompanhamento independente de performance, análises de risco e transparência para alocadores institucionais.",
+      p5tag: "CRYPTO SMA", p5title: "Crypto SMA: Propriedade, Transparência e Controle", p5summary: "Como contas geridas separadamente permitem que alocadores institucionais acessem estratégias sistemáticas mantendo propriedade direta e controle operacional.",
+      p6tag: "RISCO / DIVULGAÇÃO", p6title: "Performance passada não indica resultados futuros", p6summary: "Resultados históricos têm caráter informativo e não devem ser interpretados como recomendação de investimento ou garantia de resultados futuros."
+    },
     faq: {
-      eyebrow: "FAQ · 006",
+      eyebrow: "FAQ · 007",
       title: "Perguntas frequentes.",
       subtitle: "Dúvidas comuns de investidores institucionais avaliando a HashRock. Para qualquer outra coisa, fale conosco diretamente.",
       q1: "Como funciona a custódia no modelo SMA?",
@@ -2300,7 +2528,7 @@ const I18N = {
       a8: "A HashRock opera em três jurisdições e estrutura cada engajamento conforme o framework regulatório aplicável. Status regulatório, licenciamento e arranjos com contrapartes são revisados em detalhes no onboarding."
     },
     contact: {
-      eyebrow: "CONTATO · 007",
+      eyebrow: "CONTATO · 008",
       title: "Fale com a equipe.",
       subtitle: "Conte um pouco sobre sua estrutura e interesse. Nossa equipe avaliará o melhor caminho para uma conversa institucional.",
       name: "Nome", email: "E-mail", company: "Empresa", country: "País",
@@ -2329,7 +2557,7 @@ const I18N = {
   },
   es: {
     meta: { title: "HashRock | Estrategias Sistemáticas en Cripto", description: "HashRock es una systematic crypto trading firm enfocada en estrategias cuantitativas, modelo SMA, arbitraje delta-neutral e infraestructura institucional para activos digitales." },
-    nav: { performance: "Performance", strategy: "Estrategia", infrastructure: "Infraestructura", security: "Seguridad", sma: "SMA", faq: "FAQ", contact: "Contacto", login: "Acceder", cta: "Contáctanos" },
+    nav: { performance: "Performance", strategy: "Estrategia", infrastructure: "Infraestructura", security: "Seguridad", sma: "SMA", insights: "Insights", faq: "FAQ", contact: "Contacto", login: "Acceder", cta: "Contáctanos" },
     hero: {
       badge: "ARBITRAJE CRIPTO · MARKET-NEUTRAL · SMA",
       title: "Acceso profesional a estrategias market-neutral en activos digitales.",
@@ -2348,19 +2576,19 @@ const I18N = {
       c3: "> captura de ineficiencias", c3v: "ACTIVO",
       c4: "> risk engine",
       monitoring: "MONITOREANDO",
-      apyLabel: "APY (estimado)"
+      apyLabel: "PnL acum. % (desde el inicio)"
     },
     metrics: {
       m1: "meses · track record", m2: "SMAs activos", m3: "jurisdicciones",
-      m4: "Sharpe histórico", m5: "volatilidad media mensual", m6: "drawdown máximo",
+      m4: "Sharpe histórico", m5: "ITD (Anual.)", m6: "drawdown máximo",
       disclaimer: "Datos históricos · El desempeño pasado no garantiza resultados futuros"
     },
     performance: {
       eyebrow: "PERFORMANCE · 001",
       title: "Performance histórica verificable.",
       subtitle: "Estrategias sistemáticas operadas en múltiples ciclos de mercado, con foco en control de riesgo, ejecución automatizada y exposición direccional reducida.",
-      s1: "Retorno medio mensual", s2: "Sharpe histórico", s3: "Volatilidad mensual",
-      s4: "Drawdown máximo", s5: "APY (estimado)", s6: "Período analizado"
+      s1: "Retorno medio mensual", s2: "Sharpe histórico", s3: "ITD (Anual.)",
+      s4: "Drawdown máximo", s5: "PnL acum. % (desde el inicio)", s6: "Período analizado"
     },
     strategy: {
       eyebrow: "ESTRATEGIA · 002",
@@ -2383,7 +2611,7 @@ const I18N = {
       c4t: "Control de exposición", c4d: "Límites de notional, riesgo por trade y políticas de contingencia.",
       c5t: "Reportes operacionales", c5d: "Transparencia de ejecución, eventos y métricas para gobierno corporativo.",
       c6t: "Redundancia de infraestructura", c6d: "Capas de resiliencia y fallback para continuidad operacional.",
-      venuesLabel: "Venues soportadas"
+      venuesLabel: "Socios y Asignadores de Capital"
     },
     security: {
       eyebrow: "SEGURIDAD · 004",
@@ -2407,8 +2635,20 @@ const I18N = {
       s3t: "Activación de la estrategia", s3d: "HashRock configura parámetros, límites de riesgo e infraestructura de ejecución adaptada al mandato.",
       s4t: "Monitoreo y reporting", s4d: "Supervisión continua de performance, exposición, métricas de riesgo y operaciones con reportes transparentes."
     },
+    insights: {
+      eyebrow: "INSIGHTS · 006",
+      title: "Investigación y actualizaciones de la empresa.",
+      subtitle: "Perspectivas sobre estrategias sistemáticas de activos digitales, infraestructura institucional y ejecución market-neutral.",
+      read: "Ver en LinkedIn",
+      p1tag: "HASHROCK / ACTUALIZACIÓN", p1title: "HashRock incluida en 1Index", p1summary: "HashRock se incorpora a 1Index con datos de rendimiento verificados mediante API, facilitando una evaluación más transparente de gestores para asignadores institucionales de activos digitales.",
+      p2tag: "MARKET NEUTRAL", p2title: "Cripto Market-Neutral Explicado", p2summary: "Cómo el arbitraje de funding rate, el trading de basis y el cash-and-carry pueden buscar retornos sin depender de la dirección del mercado.",
+      p3tag: "TRADFI / PERPETUOS", p3title: "Arbitraje de Perpetuos TradFi", p3summary: "Cómo HashRock aplica técnicas market-neutral nativas de cripto a acciones tokenizadas y mercados perpetuos vinculados a acciones.",
+      p4tag: "ACCESO INSTITUCIONAL", p4title: "HashRock disponible en la plataforma institucional de 1Token", p4summary: "HashRock se incorpora a 1ndex de 1Token, ampliando el seguimiento independiente del rendimiento, el análisis de riesgo y la transparencia para asignadores institucionales.",
+      p5tag: "CRYPTO SMA", p5title: "Crypto SMA: Propiedad, Transparencia y Control", p5summary: "Cómo las cuentas gestionadas por separado permiten a los asignadores institucionales acceder a estrategias sistemáticas manteniendo propiedad directa y control operativo.",
+      p6tag: "RIESGO / DIVULGACIÓN", p6title: "El rendimiento pasado no indica resultados futuros", p6summary: "Los resultados históricos son informativos y no deben interpretarse como asesoramiento de inversión ni garantía de resultados futuros."
+    },
     faq: {
-      eyebrow: "FAQ · 006",
+      eyebrow: "FAQ · 007",
       title: "Preguntas frecuentes.",
       subtitle: "Dudas comunes de inversores institucionales evaluando HashRock. Para cualquier otra cosa, contáctanos directamente.",
       q1: "¿Cómo funciona la custodia en el modelo SMA?",
@@ -2429,7 +2669,7 @@ const I18N = {
       a8: "HashRock opera en tres jurisdicciones y estructura cada engagement según el framework regulatorio aplicable. Estado regulatorio, licenciamiento y arreglos con contrapartes se revisan en detalle en el onboarding."
     },
     contact: {
-      eyebrow: "CONTACTO · 007",
+      eyebrow: "CONTACTO · 008",
       title: "Habla con el equipo.",
       subtitle: "Cuéntanos sobre tu estructura e interés. Nuestro equipo evaluará el mejor camino para una conversación institucional.",
       name: "Nombre", email: "Email", company: "Empresa", country: "País",
@@ -2458,7 +2698,7 @@ const I18N = {
   },
   zh: {
     meta: { title: "HashRock | 系统化加密策略", description: "HashRock 是一家系统化加密交易公司,专注于量化策略、SMA 模型、Delta 中性套利以及数字资产的机构基础设施。" },
-    nav: { performance: "业绩", strategy: "策略", infrastructure: "基础设施", security: "安全", sma: "SMA", faq: "常见问题", contact: "联系我们", login: "登录", cta: "联系我们" },
+    nav: { performance: "业绩", strategy: "策略", infrastructure: "基础设施", security: "安全", sma: "SMA", insights: "洞察", faq: "常见问题", contact: "联系我们", login: "登录", cta: "联系我们" },
     hero: {
       badge: "加密套利 · 市场中性 · SMA",
       title: "数字资产市场中性策略的专业入口。",
@@ -2477,19 +2717,19 @@ const I18N = {
       c3: "> 捕捉低效", c3v: "运行中",
       c4: "> 风险引擎",
       monitoring: "监控中",
-      apyLabel: "APY(估算)"
+      apyLabel: "累计盈亏 %（成立以来）"
     },
     metrics: {
       m1: "个月业绩记录", m2: "运行中 SMA", m3: "司法管辖区",
-      m4: "历史夏普比率", m5: "月平均波动率", m6: "最大回撤",
+      m4: "历史夏普比率", m5: "ITD（年化）", m6: "最大回撤",
       disclaimer: "历史数据 · 过往业绩不代表未来回报的保证"
     },
     performance: {
       eyebrow: "业绩 · 001",
       title: "可验证的历史业绩。",
       subtitle: "在多个市场周期中运行的系统化策略,专注于风险控制、自动化执行和降低方向性敞口。",
-      s1: "月平均回报", s2: "历史夏普比率", s3: "月波动率",
-      s4: "最大回撤", s5: "APY(估算)", s6: "分析期间"
+      s1: "月平均回报", s2: "历史夏普比率", s3: "ITD（年化）",
+      s4: "最大回撤", s5: "累计盈亏 %（成立以来）", s6: "分析期间"
     },
     strategy: {
       eyebrow: "策略 · 002",
@@ -2512,7 +2752,7 @@ const I18N = {
       c4t: "敞口控制", c4d: "名义限额、每笔交易风险上限和应急策略。",
       c5t: "运营报告", c5d: "执行、事件和风险指标透明度,用于治理。",
       c6t: "基础设施冗余", c6d: "多层弹性和故障转移路径,确保运营连续性。",
-      venuesLabel: "支持的交易所"
+      venuesLabel: "合作伙伴与资金配置方"
     },
     security: {
       eyebrow: "安全 · 004",
@@ -2536,8 +2776,20 @@ const I18N = {
       s3t: "策略激活", s3d: "HashRock 根据授权配置参数、风险限额和执行基础设施。",
       s4t: "监控和报告", s4d: "对业绩、敞口、风险指标和交易运营进行持续监督,并提供透明的报告。"
     },
+    insights: {
+      eyebrow: "洞察 · 006",
+      title: "研究与公司动态。",
+      subtitle: "关于系统化数字资产策略、机构基础设施和市场中性执行的观点。",
+      read: "在 LinkedIn 查看",
+      p1tag: "HASHROCK / 动态", p1title: "HashRock 入驻 1Index", p1summary: "HashRock 以经 API 验证的业绩数据入驻 1Index，为机构数字资产配置方提供更透明的管理人发现与评估。",
+      p2tag: "市场中性", p2title: "市场中性加密策略解析", p2summary: "资金费率套利、基差交易与现金套利如何在不依赖市场方向的情况下寻求回报。",
+      p3tag: "传统金融 / 永续合约", p3title: "传统金融永续合约套利", p3summary: "HashRock 如何将加密原生的市场中性技术应用于代币化股票及股票挂钩永续合约市场。",
+      p4tag: "机构准入", p4title: "HashRock 上线 1Token 机构平台", p4summary: "HashRock 入驻 1Token 的 1ndex，为机构配置方提供独立业绩跟踪、风险分析与更高透明度。",
+      p5tag: "CRYPTO SMA", p5title: "Crypto SMA：所有权、透明度与控制权", p5summary: "独立管理账户如何让机构配置方在保留资产直接所有权与运营控制权的同时使用系统化策略。",
+      p6tag: "风险 / 披露", p6title: "过往业绩不代表未来结果", p6summary: "历史结果仅供参考，不应被视为投资建议或对未来结果的保证。"
+    },
     faq: {
-      eyebrow: "常见问题 · 006",
+      eyebrow: "常见问题 · 007",
       title: "常见问题。",
       subtitle: "评估 HashRock 的机构投资者常见疑问。其他事项请直接联系我们。",
       q1: "SMA 模式下托管如何处理?",
@@ -2558,7 +2810,7 @@ const I18N = {
       a8: "HashRock 在三个司法管辖区运营,并根据适用的监管框架构建每项合作。监管状态、牌照和对手方安排在入职时进行详细审核。"
     },
     contact: {
-      eyebrow: "联系 · 007",
+      eyebrow: "联系 · 008",
       title: "联系团队。",
       subtitle: "告诉我们您的结构和兴趣。我们的团队将评估机构对话的最佳路径。",
       name: "姓名", email: "邮箱", company: "公司", country: "国家",
@@ -2813,19 +3065,19 @@ if (navChartCard && navLinePath && navAreaClipRect) {
         setTimeout(() => {
           navEndDot.setAttribute('r', '3');
         }, 2200);
-        // Contagem do +58.4%
+        // Contagem do +61.96%
         if (chartPillValue) {
           const start = performance.now();
-          const target = 58.4;
+          const target = 61.96;
           const duration = 2400;
           function tick(now) {
             const t = Math.min((now - start) / duration, 1);
             const eased = 1 - Math.pow(1 - t, 3);
-            const val = (target * eased).toFixed(1);
+            const val = (target * eased).toFixed(2);
             chartPillValue.textContent = '+' + val + '%';
             if (t < 1) requestAnimationFrame(tick);
           }
-          chartPillValue.textContent = '+0.0%';
+          chartPillValue.textContent = '+0.00%';
           requestAnimationFrame(tick);
         }
         chartObserver.unobserve(navChartCard);
