@@ -1,0 +1,2840 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title data-i18n="meta.title">HashRock | Systematic Crypto Strategies</title>
+<meta name="description" data-i18n-attr="content" data-i18n="meta.description" content="HashRock is a systematic crypto trading firm focused on quantitative strategies, SMA model, delta-neutral arbitrage, and institutional infrastructure for digital assets." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@300;400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+
+<style>
+  :root {
+    --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-serif: 'Instrument Serif', Georgia, serif;
+    --font-mono: 'Geist Mono', ui-monospace, monospace;
+    --bg: #06080d;
+    --bg-elev: #0c0f17;
+    --bg-soft: #0f131d;
+    --fg: #f5f6f8;
+    --fg-muted: #8088a0;
+    --fg-faint: #4a5168;
+    --border: #161a26;
+    --border-strong: #232838;
+    --accent: #7390b5;
+    --accent-bright: #8aa3c2;
+    --accent-glow: rgba(115, 144, 181, 0.5);
+    --accent-soft: rgba(115, 144, 181, 0.1);
+    --positive: #4ade80;
+    --negative: #ef6b6b;
+    --radius: 2px;
+    --max-width: 1240px;
+    --gutter: clamp(20px, 4vw, 48px);
+    --t-fast: 180ms cubic-bezier(0.4, 0, 0.2, 1);
+    --t-med: 400ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  [data-theme="light"] {
+    --bg: #f6f7fa;
+    --bg-elev: #eef0f6;
+    --bg-soft: #e7eaf2;
+    --fg: #0a0e1a;
+    --fg-muted: #4a5168;
+    --fg-faint: #8088a0;
+    --border: #d8dce6;
+    --border-strong: #bcc2d2;
+    --accent: #7390b5;
+    --accent-bright: #8aa3c2;
+    --accent-glow: rgba(115, 144, 181, 0.35);
+    --accent-soft: rgba(115, 144, 181, 0.07);
+    --positive: #1f9b51;
+    --negative: #c54040;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-weight: 400;
+    background: var(--bg);
+    color: var(--fg);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background var(--t-med), color var(--t-med);
+    overflow-x: hidden;
+  }
+  ::selection { background: var(--accent); color: #fff; }
+  a { color: inherit; text-decoration: none; }
+
+  .bg-grid {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 0%, transparent 70%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 0%, transparent 70%);
+    opacity: 0.4;
+    animation: gridShift 30s linear infinite;
+  }
+  @keyframes gridShift {
+    from { background-position: 0 0, 0 0; }
+    to   { background-position: 60px 60px, 60px 60px; }
+  }
+
+  .container {
+    width: 100%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding-left: var(--gutter);
+    padding-right: var(--gutter);
+    position: relative;
+    z-index: 1;
+  }
+  section {
+    padding: clamp(56px, 7vw, 96px) 0;
+    border-top: 1px solid var(--border);
+    position: relative;
+  }
+  section:first-of-type { border-top: none; }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .eyebrow::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent-glow);
+    animation: pulseBlue 2.4s ease-in-out infinite;
+  }
+  @keyframes pulseBlue {
+    0%, 100% { box-shadow: 0 0 0 0 var(--accent-glow), 0 0 14px var(--accent-glow); }
+    50% { box-shadow: 0 0 0 6px transparent, 0 0 22px var(--accent-glow); }
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.02;
+    margin: 0;
+  }
+  h1 { font-size: clamp(32px, 4.5vw, 56px); font-weight: 500; line-height: 1.05; letter-spacing: -0.03em; }
+  h2 { font-size: clamp(24px, 2.8vw, 36px); font-weight: 500; letter-spacing: -0.025em; line-height: 1.15; }
+  h3 { font-size: clamp(15px, 1.2vw, 18px); font-weight: 500; letter-spacing: -0.015em; line-height: 1.3; }
+  p { margin: 0; }
+  .serif { font-family: var(--font-serif); font-weight: 400; font-style: italic; letter-spacing: -0.01em; }
+
+  .lede {
+    font-size: clamp(15px, 1.1vw, 17px);
+    line-height: 1.6;
+    color: var(--fg-muted);
+    max-width: 62ch;
+  }
+
+  /* Nav */
+  header.nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: color-mix(in srgb, var(--bg) 75%, transparent);
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 74px; gap: 24px; }
+  .brand { display: inline-flex; align-items: center; line-height: 0; }
+  .brand img {
+    height: 46px;
+    width: auto;
+    display: block;
+    transition: opacity var(--t-fast);
+  }
+  .brand:hover img { opacity: 0.85; }
+  /* In light mode invert to keep logo readable on the lighter background */
+  [data-theme="light"] .brand img { filter: invert(1) hue-rotate(180deg); }
+  .footer-brand img { height: 54px; }
+
+  .nav-links { display: flex; align-items: center; gap: 28px; font-size: 13px; }
+  .nav-links a {
+    color: var(--fg-muted);
+    transition: color var(--t-fast);
+    position: relative;
+  }
+  .nav-links a:hover { color: var(--fg); }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0; height: 1px;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent-glow);
+    transition: width var(--t-fast);
+  }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-right { display: flex; align-items: center; gap: 10px; }
+
+  /* Language dropdown */
+  .lang-wrap { position: relative; }
+  .lang-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 12px;
+    border: 1px solid var(--border-strong);
+    background: transparent;
+    color: var(--fg);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all var(--t-fast);
+  }
+  .lang-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .lang-btn .chev {
+    width: 9px; height: 9px;
+    transition: transform var(--t-fast);
+  }
+  .lang-wrap.open .lang-btn .chev { transform: rotate(180deg); }
+  .lang-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    min-width: 140px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border-strong);
+    padding: 4px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-4px);
+    transition: all var(--t-fast);
+    z-index: 200;
+  }
+  .lang-wrap.open .lang-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+  .lang-menu button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    color: var(--fg-muted);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: all var(--t-fast);
+  }
+  .lang-menu button:hover { background: var(--accent-soft); color: var(--accent); }
+  .lang-menu button.active { color: var(--accent); }
+  .lang-menu button.active::before { content: '→ '; }
+
+  .theme-toggle {
+    width: 32px; height: 32px;
+    border: 1px solid var(--border-strong);
+    background: transparent;
+    color: var(--fg);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all var(--t-fast);
+  }
+  .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+  .theme-toggle svg { width: 14px; height: 14px; }
+  .theme-toggle .icon-sun { display: none; }
+  [data-theme="light"] .theme-toggle .icon-moon { display: none; }
+  [data-theme="light"] .theme-toggle .icon-sun { display: block; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+    border: 1px solid var(--border-strong);
+    background: transparent;
+    color: var(--fg);
+    cursor: pointer;
+    transition: all var(--t-fast);
+    font-family: inherit;
+    height: 32px;
+    line-height: 1;
+  }
+  .btn:hover { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .btn-primary:hover {
+    background: var(--accent-bright);
+    color: #fff;
+    border-color: var(--accent-bright);
+    box-shadow: 0 0 20px var(--accent-glow);
+  }
+  .btn-lg { padding: 10px 20px; height: auto; font-size: 14px; }
+
+  /* HERO */
+  .hero {
+    padding-top: clamp(120px, 13vw, 170px);
+    padding-bottom: clamp(60px, 7vw, 100px);
+    position: relative;
+    overflow: hidden;
+    border-top: none !important;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 900px;
+    height: 600px;
+    background: radial-gradient(ellipse at center, var(--accent-soft) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .hero > .container { position: relative; z-index: 2; }
+
+  .hero-nodes {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.3;
+    width: 100%;
+    height: 100%;
+  }
+  .pulse-line {
+    stroke-dasharray: 5 200;
+    stroke-dashoffset: 0;
+    animation: dashFlow 4s linear infinite;
+    opacity: 0.4;
+  }
+  @keyframes dashFlow {
+    from { stroke-dashoffset: 205; }
+    to { stroke-dashoffset: 0; }
+  }
+  .node-pulse {
+    animation: nodePulse 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 6px #7390b5);
+  }
+  @keyframes nodePulse {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 60px;
+    align-items: end;
+  }
+  .hero-grid > * { min-width: 0; }
+  @media (min-width: 900px) {
+    .hero-grid { grid-template-columns: 1.4fr 1fr; gap: 80px; }
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  .hero-headline { margin-bottom: 28px; }
+  .hero-headline .line { display: block; }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+
+  /* TERMINAL */
+  .hero-meta { position: relative; width: 100%; min-width: 0; max-width: 100%; }
+  .terminal-card {
+    background: linear-gradient(180deg, var(--bg-elev) 0%, var(--bg-soft) 100%);
+    border: 1px solid var(--border);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .terminal-card::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0;
+    top: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    box-shadow: 0 0 12px var(--accent-glow);
+    animation: scanline 5s linear infinite;
+    pointer-events: none;
+  }
+  @keyframes scanline {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(500px); }
+  }
+  .terminal-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 24px 24px;
+    opacity: 0.3;
+    pointer-events: none;
+  }
+  .terminal-card > * { position: relative; z-index: 1; }
+
+  .terminal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 14px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .terminal-dots { display: flex; gap: 6px; }
+  .terminal-dots span {
+    width: 8px; height: 8px; border-radius: 50%;
+  }
+  .terminal-dots span:nth-child(1) { background: rgba(239, 107, 107, 0.7); }
+  .terminal-dots span:nth-child(2) { background: rgba(245, 191, 99, 0.7); }
+  .terminal-dots span:nth-child(3) { background: rgba(110, 219, 138, 0.7); }
+  .terminal-header .title {
+    color: var(--accent);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-weight: 500;
+  }
+
+  .terminal-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--border);
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+  }
+  .terminal-row:last-of-type { border-bottom: none; }
+  .terminal-row .k {
+    color: var(--fg-muted);
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .terminal-row .v {
+    color: var(--fg);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    text-align: right;
+    display: inline-flex;
+    align-items: center;
+  }
+  .terminal-row .v.ok { color: var(--positive); }
+  .terminal-row .v.active { color: var(--accent); text-shadow: 0 0 8px var(--accent-glow); }
+
+  .live-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--positive);
+    margin-right: 6px;
+    box-shadow: 0 0 0 0 var(--positive);
+    animation: pulseGreen 2s infinite;
+  }
+  @keyframes pulseGreen {
+    0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.5); }
+    70% { box-shadow: 0 0 0 8px rgba(74, 222, 128, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+  }
+
+  .hash-strip {
+    margin-top: 4px;
+    padding: 10px 0;
+    border-top: 1px solid var(--border);
+    overflow: hidden;
+    font-size: 10px;
+    color: var(--accent);
+    opacity: 0.55;
+    letter-spacing: 0.12em;
+    white-space: nowrap;
+    width: 100%;
+    max-width: 100%;
+  }
+  .hash-strip-inner {
+    display: inline-block;
+    animation: hashScroll 40s linear infinite;
+    padding-left: 100%;
+  }
+  @keyframes hashScroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-100%); }
+  }
+
+  .terminal-foot {
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    font-size: 10px;
+    color: var(--fg-faint);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .terminal-apy {
+    margin-top: 12px;
+    padding: 14px 16px;
+    border: 1px solid var(--accent);
+    background: var(--accent-soft);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .terminal-apy::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 50%, var(--accent-glow) 0%, transparent 60%);
+    opacity: 0.15;
+    pointer-events: none;
+  }
+  .terminal-apy-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    position: relative;
+    z-index: 1;
+  }
+  .terminal-apy-value {
+    font-family: var(--font-sans);
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1;
+    color: var(--fg);
+    position: relative;
+    z-index: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .terminal-apy-value span {
+    font-size: 0.6em;
+    color: var(--accent);
+    margin-left: 2px;
+  }
+
+  /* METRICS */
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+  @media (min-width: 700px) { .metrics { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 1100px) { .metrics { grid-template-columns: repeat(6, 1fr); } }
+
+  .metric {
+    background: var(--bg);
+    padding: 28px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: background var(--t-fast);
+    position: relative;
+    overflow: hidden;
+  }
+  .metric::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 1px;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent-glow);
+    transition: width 400ms ease;
+  }
+  .metric:hover { background: var(--bg-elev); }
+  .metric:hover::before { width: 100%; }
+  .metric-value {
+    font-size: clamp(26px, 2.7vw, 34px);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .metric-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--fg-muted);
+    margin-top: auto;
+  }
+
+  .section-head {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-bottom: clamp(36px, 4vw, 56px);
+  }
+  @media (min-width: 900px) {
+    .section-head { grid-template-columns: 0.8fr 1.2fr; gap: 60px; }
+  }
+  .section-head-meta { display: flex; flex-direction: column; gap: 20px; }
+  .section-head h2 .serif { display: inline; color: var(--accent); }
+
+  /* PERFORMANCE */
+  .perf-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  @media (min-width: 1000px) {
+    .perf-grid { grid-template-columns: 1fr 1.1fr; gap: 60px; }
+  }
+  .perf-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+  .perf-stat {
+    background: var(--bg);
+    padding: 24px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: background var(--t-fast);
+  }
+  .perf-stat:hover { background: var(--bg-elev); }
+  .perf-stat-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--fg-muted);
+  }
+  .perf-stat-value {
+    font-size: 26px;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .perf-stat.highlight .perf-stat-value {
+    color: var(--accent);
+    text-shadow: 0 0 16px var(--accent-glow);
+  }
+
+  .chart-card {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-height: 380px;
+    position: relative;
+    overflow: hidden;
+  }
+  .chart-card::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, var(--accent-soft) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .chart-card > * { position: relative; z-index: 1; }
+  .chart-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .chart-title { font-size: 13px; font-weight: 500; letter-spacing: -0.01em; }
+  .chart-sub {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--fg-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .chart-pill {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 4px 10px;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .chart-svg { width: 100%; flex: 1; min-height: 260px; }
+  .chart-footer {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--fg-faint);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  @keyframes chartPulse {
+    0%, 100% { opacity: 1; r: 3; }
+    50% { opacity: 0.4; r: 6; }
+  }
+  /* Linha do gráfico começa invisível, animação set via JS quando entra em vista */
+  #navLinePath {
+    stroke-dasharray: var(--line-length, 1200);
+    stroke-dashoffset: var(--line-length, 1200);
+    transition: stroke-dashoffset 2400ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .chart-card.animated #navLinePath {
+    stroke-dashoffset: 0;
+  }
+  /* Ponto pulsante ativa quando linha termina */
+  #navEndDot {
+    transition: r 400ms ease 2200ms;
+  }
+  .chart-card.animated #navEndDot {
+    animation: chartPulse 2s ease-in-out infinite 2400ms;
+  }
+  /* Clip da área embaixo */
+  #navAreaClipRect {
+    transition: width 2400ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* STRATEGY */
+  .strategy-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+  @media (min-width: 700px) { .strategy-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1000px) { .strategy-grid { grid-template-columns: repeat(3, 1fr); } }
+  .strategy {
+    background: var(--bg);
+    padding: 32px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    position: relative;
+    transition: background var(--t-fast);
+    min-height: 200px;
+    overflow: hidden;
+  }
+  .strategy::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 0; height: 1px;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent-glow);
+    transition: width 500ms ease;
+  }
+  .strategy:hover { background: var(--bg-elev); }
+  .strategy:hover::before { width: 100%; }
+  .strategy-num {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--fg-faint);
+    letter-spacing: 0.1em;
+  }
+  .strategy:hover .strategy-num { color: var(--accent); }
+  .strategy h3 { font-size: 17px; font-weight: 500; letter-spacing: -0.015em; }
+  .strategy p {
+    font-size: 14px;
+    color: var(--fg-muted);
+    line-height: 1.55;
+    margin-top: auto;
+  }
+
+  /* INFRASTRUCTURE */
+  .pipeline {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 48px;
+    position: relative;
+  }
+  @media (min-width: 800px) {
+    .pipeline { grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  }
+  .pipeline-step {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    padding: 22px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: relative;
+    min-height: 100px;
+    overflow: hidden;
+  }
+  .pipeline-step::after {
+    content: '→';
+    position: absolute;
+    right: -22px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--accent);
+    font-size: 14px;
+    z-index: 2;
+    text-shadow: 0 0 8px var(--accent-glow);
+  }
+  @media (max-width: 799px) { .pipeline-step::after { display: none; } }
+  .pipeline-step:last-child::after { display: none; }
+  .pipeline-flow { display: none; }
+  @media (min-width: 800px) {
+    .pipeline-flow {
+      display: block;
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent-glow), 0 0 24px var(--accent-glow);
+      transform: translateY(-50%);
+      animation: pipelineFlow 6s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 3;
+    }
+  }
+  @keyframes pipelineFlow {
+    0% { left: 0%; opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { left: 100%; opacity: 0; }
+  }
+  .pipeline-step .num {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--fg-faint);
+    letter-spacing: 0.1em;
+  }
+  .pipeline-step .name { font-size: 13px; font-weight: 500; letter-spacing: -0.01em; }
+
+  .infra-detail {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+  @media (min-width: 700px) { .infra-detail { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1000px) { .infra-detail { grid-template-columns: repeat(3, 1fr); } }
+  .infra-item {
+    background: var(--bg);
+    padding: 28px 24px;
+    transition: background var(--t-fast);
+  }
+  .infra-item:hover { background: var(--bg-elev); }
+  .infra-item h3 { margin-bottom: 8px; }
+  .infra-item p { color: var(--fg-muted); font-size: 14px; line-height: 1.55; }
+
+  /* Venues — logos lado a lado sem bordas */
+  .venues { margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--border); }
+  .venues-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--fg-muted);
+    margin-bottom: 32px;
+  }
+  .venues-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px 48px;
+    row-gap: 28px;
+  }
+  @media (max-width: 700px) {
+    .venues-list { justify-content: flex-start; gap: 24px 36px; }
+  }
+  .venue-pill {
+    background: transparent;
+    border: none;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    color: var(--fg-muted);
+    transition: color var(--t-fast);
+    cursor: default;
+  }
+  .venue-pill svg {
+    width: auto;
+    height: 22px;
+    max-width: 100%;
+    opacity: 0.5;
+    transition: opacity var(--t-fast);
+    fill: currentColor;
+  }
+  .venue-pill svg text { fill: currentColor; }
+  .venue-pill:hover { color: var(--accent); }
+  .venue-pill:hover svg { opacity: 1; }
+
+  /* SECURITY */
+  .security-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  @media (min-width: 900px) { .security-grid { grid-template-columns: 1fr 1fr; gap: 48px; } }
+  .checklist { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 15px;
+    color: var(--fg);
+    transition: padding var(--t-fast);
+  }
+  .checklist li:hover { padding-left: 8px; }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist li .check {
+    flex-shrink: 0;
+    width: 16px; height: 16px;
+    border: 1px solid var(--accent);
+    background: var(--accent-soft);
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 3px;
+  }
+  .checklist li .check svg { width: 10px; height: 10px; }
+
+  .permissions-table { background: var(--bg-elev); border: 1px solid var(--border); }
+  .permissions-head {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--fg-muted);
+  }
+  .permissions-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    align-items: center;
+    transition: background var(--t-fast);
+  }
+  .permissions-row:hover { background: var(--bg-soft); }
+  .permissions-row:last-child { border-bottom: none; }
+  .permissions-row .key { font-family: var(--font-mono); font-size: 12px; color: var(--fg); }
+  .permissions-row .status {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .status.allowed { color: var(--positive); }
+  .status.denied { color: var(--negative); }
+  .status::before {
+    content: '';
+    display: inline-block;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    margin-right: 8px;
+    vertical-align: 1px;
+  }
+  .status.allowed::before { background: var(--positive); box-shadow: 0 0 8px var(--positive); }
+  .status.denied::before { background: var(--negative); }
+
+  .security-note {
+    margin-top: 20px;
+    padding: 18px 22px;
+    border: 1px solid var(--border);
+    border-left: 2px solid var(--accent);
+    background: var(--bg-elev);
+    font-size: 14px;
+    color: var(--fg-muted);
+    line-height: 1.6;
+    position: relative;
+    overflow: hidden;
+  }
+  .security-note::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -2px;
+    width: 2px;
+    height: 30%;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent-glow);
+    animation: slideDown 2.5s ease-in-out infinite;
+  }
+  @keyframes slideDown {
+    0% { top: 0; height: 0; }
+    50% { height: 60%; }
+    100% { top: 100%; height: 0; }
+  }
+
+  /* PROCESS / SMA */
+  .process-list { display: flex; flex-direction: column; border-top: 1px solid var(--border); }
+  .process-step {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 20px;
+    padding: 32px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: start;
+    transition: padding var(--t-med);
+    position: relative;
+  }
+  @media (min-width: 800px) {
+    .process-step {
+      grid-template-columns: 100px 1fr 2fr;
+      gap: 48px;
+      padding: 40px 0;
+    }
+  }
+  .process-step::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0;
+    width: 2px; height: 0;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent-glow);
+    transition: height 400ms ease;
+  }
+  .process-step:hover { padding-left: 16px; }
+  .process-step:hover::before { height: 100%; }
+  .process-num {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--fg-faint);
+    letter-spacing: 0.08em;
+    padding-top: 4px;
+  }
+  .process-step:hover .process-num { color: var(--accent); }
+  .process-title {
+    font-size: clamp(18px, 1.8vw, 22px);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  .process-desc {
+    color: var(--fg-muted);
+    font-size: 14px;
+    line-height: 1.6;
+    max-width: 60ch;
+  }
+
+  /* FAQ */
+  .faq-list { border-top: 1px solid var(--border); }
+  .faq-item { border-bottom: 1px solid var(--border); transition: background var(--t-fast); }
+  .faq-item[open] { background: var(--bg-elev); }
+  .faq-item summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 24px 0;
+    display: grid;
+    grid-template-columns: 50px 1fr 24px;
+    gap: 20px;
+    align-items: center;
+    transition: padding var(--t-fast);
+  }
+  @media (min-width: 800px) {
+    .faq-item summary { grid-template-columns: 70px 1fr 32px; padding: 28px 0; gap: 36px; }
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item[open] summary { padding-left: 16px; padding-right: 16px; }
+  .faq-item:not([open]):hover summary { padding-left: 12px; padding-right: 12px; }
+  .faq-num { font-family: var(--font-mono); font-size: 11px; color: var(--fg-faint); letter-spacing: 0.08em; }
+  .faq-item[open] .faq-num { color: var(--accent); }
+  .faq-q {
+    font-size: clamp(15px, 1.2vw, 17px);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    line-height: 1.35;
+  }
+  .faq-icon {
+    width: 22px; height: 22px;
+    border: 1px solid var(--border-strong);
+    border-radius: 50%;
+    position: relative;
+    flex-shrink: 0;
+    transition: all var(--t-med);
+    justify-self: end;
+  }
+  .faq-icon::before, .faq-icon::after {
+    content: '';
+    position: absolute;
+    background: var(--fg);
+    top: 50%; left: 50%;
+    transition: all var(--t-med);
+  }
+  .faq-icon::before { width: 10px; height: 1px; transform: translate(-50%, -50%); }
+  .faq-icon::after { width: 1px; height: 10px; transform: translate(-50%, -50%); }
+  .faq-item[open] .faq-icon {
+    border-color: var(--accent);
+    background: var(--accent);
+    transform: rotate(45deg);
+    box-shadow: 0 0 16px var(--accent-glow);
+  }
+  .faq-item[open] .faq-icon::before,
+  .faq-item[open] .faq-icon::after { background: #fff; }
+
+  .faq-a {
+    padding: 0 16px 24px;
+    margin-left: calc(50px + 20px);
+    color: var(--fg-muted);
+    font-size: 14px;
+    line-height: 1.65;
+    max-width: 70ch;
+    animation: faqOpen 400ms ease;
+  }
+  @media (min-width: 800px) {
+    .faq-a { padding: 0 16px 32px; margin-left: calc(70px + 36px); font-size: 15px; }
+  }
+  @keyframes faqOpen {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* CONTACT */
+  .contact-grid { display: grid; grid-template-columns: 1fr; gap: 28px; }
+  @media (min-width: 1000px) { .contact-grid { grid-template-columns: 2fr 1fr; gap: 40px; } }
+  .contact-form { display: grid; grid-template-columns: 1fr; gap: 20px; }
+  @media (min-width: 700px) { .contact-form { grid-template-columns: 1fr 1fr; } }
+  .form-field { display: flex; flex-direction: column; gap: 8px; }
+  .form-field.full { grid-column: 1 / -1; }
+  .form-field label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--fg-muted);
+  }
+
+  .form-status {
+    margin-top: 14px;
+    padding: 12px 16px;
+    font-size: 13px;
+    line-height: 1.5;
+    display: none;
+  }
+  .form-status.show { display: block; }
+  .form-status.success {
+    border: 1px solid var(--positive);
+    background: rgba(74, 222, 128, 0.08);
+    color: var(--positive);
+  }
+  .form-status.error {
+    border: 1px solid var(--negative);
+    background: rgba(239, 107, 107, 0.08);
+    color: var(--negative);
+  }
+  .form-status.loading {
+    border: 1px solid var(--border-strong);
+    color: var(--fg-muted);
+  }
+  /* Validation feedback when user submits with invalid select */
+  .form-field select:invalid {
+    color: var(--fg-muted);
+  }
+  .form-field select option {
+    color: var(--fg);
+    background: var(--bg-elev);
+  }
+  /* Disabled submit button */
+  .btn-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background: var(--accent);
+    transform: none;
+    box-shadow: none;
+  }
+  .form-field input,
+  .form-field select,
+  .form-field textarea {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border-strong);
+    padding: 10px 0;
+    color: var(--fg);
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color var(--t-fast);
+  }
+  .form-field input:focus,
+  .form-field select:focus,
+  .form-field textarea:focus {
+    outline: none;
+    border-bottom-color: var(--accent);
+  }
+  .form-field textarea { resize: vertical; min-height: 100px; }
+  .form-field select {
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, var(--fg-muted) 50%), linear-gradient(135deg, var(--fg-muted) 50%, transparent 50%);
+    background-position: calc(100% - 12px) center, calc(100% - 7px) center;
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+    cursor: pointer;
+  }
+  .form-consent {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 0;
+    color: var(--fg-muted);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .form-consent input { margin-top: 2px; accent-color: var(--accent); }
+
+  .contact-aside {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding: 28px;
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    height: fit-content;
+    position: relative;
+    overflow: hidden;
+  }
+  .contact-aside::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 150px; height: 150px;
+    background: radial-gradient(circle, var(--accent-soft) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .contact-aside > * { position: relative; z-index: 1; }
+  .contact-aside-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--fg-muted);
+  }
+  .contact-aside-info { font-size: 14px; color: var(--fg-muted); line-height: 1.6; }
+  .contact-aside-info strong {
+    color: var(--fg);
+    font-weight: 600;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .contact-channels {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+  }
+  .contact-channel {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    color: var(--fg-muted);
+    font-size: 13px;
+    transition: color var(--t-fast), padding var(--t-fast);
+  }
+  .contact-channel svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    color: var(--accent);
+    transition: transform var(--t-fast);
+  }
+  .contact-channel:hover {
+    color: var(--fg);
+    padding-left: 4px;
+  }
+  .contact-channel:hover svg { transform: scale(1.1); }
+
+  /* FOOTER */
+  footer { border-top: 1px solid var(--border); padding: 64px 0 32px; position: relative; }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 48px;
+    margin-bottom: 56px;
+  }
+  @media (min-width: 800px) {
+    .footer-top { grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; }
+  }
+  .footer-col h4 {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--fg-muted);
+    margin-bottom: 18px;
+    font-weight: 400;
+  }
+  .footer-col ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col a { color: var(--fg); font-size: 14px; transition: color var(--t-fast); }
+  .footer-col a:hover { color: var(--accent); }
+  .footer-brand-block { display: flex; flex-direction: column; gap: 14px; max-width: 320px; }
+  .footer-tagline { font-size: 15px; color: var(--fg); font-weight: 500; }
+  .footer-address { font-size: 13px; color: var(--fg-muted); line-height: 1.5; }
+  .footer-contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .footer-contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--fg-muted);
+    font-size: 13px;
+    transition: color var(--t-fast);
+  }
+  .footer-contact-link svg {
+    width: 14px;
+    height: 14px;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+  .footer-contact-link:hover { color: var(--fg); }
+  .footer-wordmark {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: clamp(70px, 16vw, 220px);
+    letter-spacing: -0.06em;
+    line-height: 0.85;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--border-strong);
+    text-align: center;
+    margin: 32px 0 32px;
+    user-select: none;
+  }
+  .footer-disclaimer {
+    padding: 24px 0;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--fg-faint);
+    line-height: 1.6;
+    max-width: 80ch;
+  }
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--fg-faint);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 800ms cubic-bezier(0.22, 1, 0.36, 1), transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) { .nav-links { display: none; } }
+  @media (max-width: 600px) {
+    .nav-cta-desktop { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a href="#top" class="brand" aria-label="HashRock">
+      <img src="data:image/jpeg;base64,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EREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERB//Z" alt="HashRock" />
+    </a>
+    <nav class="nav-links">
+      <a href="#performance" data-i18n="nav.performance">Performance</a>
+      <a href="#strategy" data-i18n="nav.strategy">Strategy</a>
+      <a href="#infrastructure" data-i18n="nav.infrastructure">Infrastructure</a>
+      <a href="#security" data-i18n="nav.security">Security</a>
+      <a href="#sma" data-i18n="nav.sma">SMA</a>
+      <a href="#faq" data-i18n="nav.faq">FAQ</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang-wrap" id="langWrap">
+        <button class="lang-btn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false">
+          <span id="langCurrent">EN</span>
+          <svg class="chev" viewBox="0 0 10 10" fill="none"><path d="M2 4l3 3 3-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="lang-menu" role="menu">
+          <button data-lang="en" type="button">English</button>
+          <button data-lang="pt" type="button">Português</button>
+          <button data-lang="es" type="button">Español</button>
+          <button data-lang="zh" type="button">中文</button>
+        </div>
+      </div>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+      <a href="/login" class="btn nav-cta-desktop" data-i18n="nav.login">Login</a>
+      <a href="#contact" class="btn btn-primary" data-i18n="nav.cta">Contact us</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <svg class="hero-nodes" viewBox="0 0 1400 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <g stroke="#7390b5" stroke-width="0.5" opacity="0.08" fill="none">
+      <line x1="120" y1="180" x2="320" y2="120"/>
+      <line x1="320" y1="120" x2="480" y2="240"/>
+      <line x1="480" y1="240" x2="680" y2="180"/>
+      <line x1="680" y1="180" x2="880" y2="280"/>
+      <line x1="880" y1="280" x2="1120" y2="160"/>
+      <line x1="120" y1="540" x2="280" y2="620"/>
+      <line x1="280" y1="620" x2="500" y2="560"/>
+      <line x1="500" y1="560" x2="720" y2="660"/>
+      <line x1="720" y1="660" x2="960" y2="580"/>
+      <line x1="960" y1="580" x2="1200" y2="640"/>
+      <line x1="120" y1="180" x2="120" y2="540"/>
+      <line x1="480" y1="240" x2="500" y2="560"/>
+      <line x1="880" y1="280" x2="960" y2="580"/>
+    </g>
+    <g stroke="#7390b5" stroke-width="1" fill="none">
+      <line x1="120" y1="180" x2="320" y2="120" class="pulse-line" style="animation-delay: 0s;"/>
+      <line x1="320" y1="120" x2="480" y2="240" class="pulse-line" style="animation-delay: 0.3s;"/>
+      <line x1="480" y1="240" x2="680" y2="180" class="pulse-line" style="animation-delay: 0.6s;"/>
+      <line x1="680" y1="180" x2="880" y2="280" class="pulse-line" style="animation-delay: 0.9s;"/>
+      <line x1="880" y1="280" x2="1120" y2="160" class="pulse-line" style="animation-delay: 1.2s;"/>
+    </g>
+    <g>
+      <circle cx="120" cy="180" r="3" fill="#7390b5" class="node-pulse"/>
+      <circle cx="320" cy="120" r="2" fill="#7390b5" class="node-pulse" style="animation-delay: 0.5s;"/>
+      <circle cx="480" cy="240" r="3" fill="#7390b5" class="node-pulse" style="animation-delay: 1s;"/>
+      <circle cx="680" cy="180" r="2" fill="#7390b5" class="node-pulse" style="animation-delay: 1.5s;"/>
+      <circle cx="880" cy="280" r="3" fill="#7390b5" class="node-pulse" style="animation-delay: 2s;"/>
+      <circle cx="1120" cy="160" r="2" fill="#7390b5" class="node-pulse" style="animation-delay: 2.5s;"/>
+      <circle cx="280" cy="620" r="2" fill="#7390b5" class="node-pulse" style="animation-delay: 0.3s;"/>
+      <circle cx="500" cy="560" r="3" fill="#7390b5" class="node-pulse" style="animation-delay: 0.8s;"/>
+      <circle cx="720" cy="660" r="2" fill="#7390b5" class="node-pulse" style="animation-delay: 1.3s;"/>
+      <circle cx="960" cy="580" r="3" fill="#7390b5" class="node-pulse" style="animation-delay: 1.8s;"/>
+      <circle cx="1200" cy="640" r="2" fill="#7390b5" class="node-pulse" style="animation-delay: 2.3s;"/>
+    </g>
+  </svg>
+
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-badge reveal" data-i18n="hero.badge">CRYPTO ARBITRAGE · MARKET-NEUTRAL · SMA</div>
+        <h1 class="hero-headline reveal" data-i18n="hero.title">Professional access to market-neutral strategies in digital assets.</h1>
+        <p class="lede reveal" data-i18n="hero.subtitle">Access market-neutral strategies developed to capture recurring opportunities in funding rate arbitrage, cash-and-carry and cross-exchange arbitrage, with automated execution, risk control and operational transparency. SMA model with API execution on segregated accounts and margin support in USDT, USDC, BTC and ETH.</p>
+        <div class="hero-actions reveal">
+          <a href="#contact" class="btn btn-primary btn-lg" data-i18n="hero.primaryCta">Talk to the team</a>
+          <a href="#strategy" class="btn btn-lg" data-i18n="hero.secondaryCta">View strategy</a>
+        </div>
+      </div>
+
+      <div class="hero-meta reveal">
+        <div class="terminal-card">
+          <div class="terminal-header">
+            <div class="terminal-dots"><span></span><span></span><span></span></div>
+            <span class="title" data-i18n="terminal.title">PROPRIETARY TERMINAL</span>
+          </div>
+
+          <div class="terminal-row"><span class="k" data-i18n="terminal.status">> strategy status</span><span class="v ok" data-i18n="terminal.active">ACTIVE</span></div>
+          <div class="terminal-row"><span class="k" data-i18n="terminal.profile">> risk profile</span><span class="v">MARKET_NEUTRAL</span></div>
+          <div class="terminal-row"><span class="k" data-i18n="terminal.execution">> execution</span><span class="v">24/7 · MULTI_VENUE</span></div>
+          <div class="terminal-row"><span class="k" data-i18n="terminal.custody">> custody</span><span class="v">CLIENT_ACCOUNTS</span></div>
+          <div class="terminal-row"><span class="k" data-i18n="terminal.c1">> monitoring funding spreads</span><span class="v ok"><span class="live-dot"></span><span data-i18n="terminal.monitoring">MONITORING</span></span></div>
+          <div class="terminal-row"><span class="k" data-i18n="terminal.c2">> directional exposure hedge</span><span class="v ok">OK</span></div>
+          <div class="terminal-row"><span class="k" data-i18n="terminal.c3">> inefficiency capture</span><span class="v active" data-i18n="terminal.c3v">ACTIVE</span></div>
+          <div class="terminal-row"><span class="k" data-i18n="terminal.c4">> risk engine</span><span class="v active">ONLINE</span></div>
+
+          <div class="terminal-apy">
+            <div class="terminal-apy-label" data-i18n="terminal.apyLabel">APY (estimated)</div>
+            <div class="terminal-apy-value">22.85<span>%</span></div>
+          </div>
+
+          <div class="hash-strip">
+            <div class="hash-strip-inner">
+              EXECUTION_ENGINE · RISK_MONITOR · MULTI_VENUE_ROUTER · EXECUTION_ENGINE · RISK_MONITOR · MULTI_VENUE_ROUTER ·&nbsp;
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top: 0; border-top: none;">
+  <div class="container">
+    <div class="metrics reveal">
+      <div class="metric">
+        <div class="metric-value">27+</div>
+        <div class="metric-label" data-i18n="metrics.m1">months track record</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">5</div>
+        <div class="metric-label" data-i18n="metrics.m2">active SMAs</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">3</div>
+        <div class="metric-label" data-i18n="metrics.m3">jurisdictions</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">1.92</div>
+        <div class="metric-label" data-i18n="metrics.m4">historical Sharpe</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">0.91<span style="font-size:0.6em;color:var(--fg-muted)">%</span></div>
+        <div class="metric-label" data-i18n="metrics.m5">avg monthly volatility</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">3.25<span style="font-size:0.6em;color:var(--fg-muted)">%</span></div>
+        <div class="metric-label" data-i18n="metrics.m6">max drawdown</div>
+      </div>
+    </div>
+    <p style="margin-top: 16px; font-family: var(--font-mono); font-size: 11px; color: var(--fg-faint); text-transform: uppercase; letter-spacing: 0.08em;" data-i18n="metrics.disclaimer">
+      Historical data · Past performance does not guarantee future results
+    </p>
+  </div>
+</section>
+
+<section id="performance">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-head-meta">
+        <div class="eyebrow" data-i18n="performance.eyebrow">PERFORMANCE · 001</div>
+      </div>
+      <div>
+        <h2 data-i18n="performance.title">Verifiable historical performance.</h2>
+      </div>
+    </div>
+
+    <div class="perf-grid">
+      <div class="reveal">
+        <p class="lede" style="margin-bottom: 32px;" data-i18n="performance.subtitle">Systematic strategies operated across multiple market cycles, with focus on risk control, automated execution and reduced directional exposure.</p>
+        <div class="perf-stats">
+          <div class="perf-stat">
+            <div class="perf-stat-label" data-i18n="performance.s1">Avg monthly return</div>
+            <div class="perf-stat-value">1.73%</div>
+          </div>
+          <div class="perf-stat">
+            <div class="perf-stat-label" data-i18n="performance.s2">Historical Sharpe</div>
+            <div class="perf-stat-value">1.92</div>
+          </div>
+          <div class="perf-stat">
+            <div class="perf-stat-label" data-i18n="performance.s3">Monthly volatility</div>
+            <div class="perf-stat-value">0.91%</div>
+          </div>
+          <div class="perf-stat">
+            <div class="perf-stat-label" data-i18n="performance.s4">Max drawdown</div>
+            <div class="perf-stat-value">3.25%</div>
+          </div>
+          <div class="perf-stat highlight">
+            <div class="perf-stat-label" data-i18n="performance.s5">APY (estimated)</div>
+            <div class="perf-stat-value">22.85%</div>
+          </div>
+          <div class="perf-stat">
+            <div class="perf-stat-label" data-i18n="performance.s6">Period analysed</div>
+            <div class="perf-stat-value">27+ mo</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chart-card reveal" id="navChartCard">
+        <div class="chart-head">
+          <div>
+            <div class="chart-title">NAV · Cumulative</div>
+            <div class="chart-sub" style="margin-top:4px;">Aug 2023 — May 2026</div>
+          </div>
+          <div class="chart-pill"><span class="chart-pill-value">+58.4%</span></div>
+        </div>
+        <svg class="chart-svg" viewBox="0 0 600 280" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="navGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#7390b5" stop-opacity="0.4"/>
+              <stop offset="100%" stop-color="#7390b5" stop-opacity="0"/>
+            </linearGradient>
+            <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="3" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <!-- Clip que expande da esquerda pra direita pra revelar a area embaixo -->
+            <clipPath id="navAreaClip">
+              <rect id="navAreaClipRect" x="0" y="0" width="0" height="280"/>
+            </clipPath>
+          </defs>
+          <!-- Grid horizontal -->
+          <g stroke="var(--border)" stroke-width="1" opacity="0.6">
+            <line x1="0" y1="40" x2="600" y2="40"/>
+            <line x1="0" y1="100" x2="600" y2="100"/>
+            <line x1="0" y1="160" x2="600" y2="160"/>
+            <line x1="0" y1="220" x2="600" y2="220"/>
+          </g>
+          <!-- Área gradient embaixo (revelada por clipPath) -->
+          <g clip-path="url(#navAreaClip)">
+            <path d="M0,240 L20,232 L40,228 L60,222 L80,218 L100,210 L120,212 L140,200 L160,195 L180,188 L200,182 L220,178 L240,170 L260,176 L280,165 L300,158 L320,150 L340,142 L360,138 L380,128 L400,120 L420,124 L440,112 L460,104 L480,98 L500,90 L520,82 L540,74 L560,68 L580,60 L600,52 L600,280 L0,280 Z"
+              fill="url(#navGrad)"/>
+          </g>
+          <!-- Linha principal (desenhada via stroke-dashoffset) -->
+          <path id="navLinePath"
+            d="M0,240 L20,232 L40,228 L60,222 L80,218 L100,210 L120,212 L140,200 L160,195 L180,188 L200,182 L220,178 L240,170 L260,176 L280,165 L300,158 L320,150 L340,142 L360,138 L380,128 L400,120 L420,124 L440,112 L460,104 L480,98 L500,90 L520,82 L540,74 L560,68 L580,60 L600,52"
+            stroke="#7390b5" stroke-width="1.5" fill="none" filter="url(#glow)"
+            stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Ponto pulsante no fim -->
+          <circle id="navEndDot" cx="600" cy="52" r="0" fill="#7390b5" filter="url(#glow)"/>
+        </svg>
+        <div class="chart-footer">
+          <span>2023</span><span>2024</span><span>2025</span><span>2026</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="strategy">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-head-meta">
+        <div class="eyebrow" data-i18n="strategy.eyebrow">STRATEGY · 002</div>
+      </div>
+      <div>
+        <h2 data-i18n="strategy.title">Market-neutral strategies in digital assets.</h2>
+        <p class="lede" style="margin-top: 24px;" data-i18n="strategy.subtitle">HashRock seeks to capture structural inefficiencies across spot, futures, perpetuals, options, and decentralised venues — while maintaining systematic control of exposure and operational risk.</p>
+      </div>
+    </div>
+
+    <div class="strategy-grid reveal">
+      <div class="strategy">
+        <span class="strategy-num">S/01</span>
+        <h3 data-i18n="strategy.c1t">Funding rate arbitrage</h3>
+        <p data-i18n="strategy.c1d">Capturing funding differentials with controlled exposure and systematic execution.</p>
+      </div>
+      <div class="strategy">
+        <span class="strategy-num">S/02</span>
+        <h3 data-i18n="strategy.c2t">Cash-and-carry</h3>
+        <p data-i18n="strategy.c2d">Market-neutral structuring between spot and futures based on basis and liquidity conditions.</p>
+      </div>
+      <div class="strategy">
+        <span class="strategy-num">S/03</span>
+        <h3 data-i18n="strategy.c3t">Cross-exchange arbitrage</h3>
+        <p data-i18n="strategy.c3d">Multi-venue execution to exploit inefficiencies between exchanges, with routing and risk overlays.</p>
+      </div>
+      <div class="strategy">
+        <span class="strategy-num">S/04</span>
+        <h3 data-i18n="strategy.c4t">Basis trading</h3>
+        <p data-i18n="strategy.c4d">Monitoring and execution across basis curves for compression and expansion scenarios.</p>
+      </div>
+      <div class="strategy">
+        <span class="strategy-num">S/05</span>
+        <h3 data-i18n="strategy.c5t">Tokenised equities arbitrage</h3>
+        <p data-i18n="strategy.c5d">Strategies in tokenised markets according to mandate and operational availability.</p>
+      </div>
+      <div class="strategy">
+        <span class="strategy-num">S/06</span>
+        <h3 data-i18n="strategy.c6t">CEX/DEX arbitrage</h3>
+        <p data-i18n="strategy.c6d">Operating between centralised and decentralised venues with operational controls and reconciliation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="infrastructure">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-head-meta">
+        <div class="eyebrow" data-i18n="infra.eyebrow">INFRASTRUCTURE · 003</div>
+      </div>
+      <div>
+        <h2 data-i18n="infra.title">Proprietary execution infrastructure.</h2>
+        <p class="lede" style="margin-top: 24px;" data-i18n="infra.subtitle">HashRock uses proprietary infrastructure for monitoring, execution, reconciliation and risk control across multiple exchanges.</p>
+      </div>
+    </div>
+
+    <div class="pipeline reveal">
+      <div class="pipeline-flow"></div>
+      <div class="pipeline-step"><span class="num">01</span><span class="name">Data Sources</span></div>
+      <div class="pipeline-step"><span class="num">02</span><span class="name">Signal Engine</span></div>
+      <div class="pipeline-step"><span class="num">03</span><span class="name">Risk Engine</span></div>
+      <div class="pipeline-step"><span class="num">04</span><span class="name">Execution Layer</span></div>
+      <div class="pipeline-step"><span class="num">05</span><span class="name">Reporting</span></div>
+    </div>
+
+    <div class="infra-detail reveal">
+      <div class="infra-item">
+        <h3 data-i18n="infra.c1t">Trading APIs</h3>
+        <p data-i18n="infra.c1d">Integration with multiple venues and granular permission controls per account/sub-account.</p>
+      </div>
+      <div class="infra-item">
+        <h3 data-i18n="infra.c2t">Multi-exchange execution</h3>
+        <p data-i18n="infra.c2d">24/7 routing and execution with focus on operational robustness and latency.</p>
+      </div>
+      <div class="infra-item">
+        <h3 data-i18n="infra.c3t">Real-time monitoring</h3>
+        <p data-i18n="infra.c3d">Observability of positions, orders and risk with continuous validation pipelines.</p>
+      </div>
+      <div class="infra-item">
+        <h3 data-i18n="infra.c4t">Exposure control</h3>
+        <p data-i18n="infra.c4d">Notional limits, per-trade risk caps and contingency policies.</p>
+      </div>
+      <div class="infra-item">
+        <h3 data-i18n="infra.c5t">Operational reporting</h3>
+        <p data-i18n="infra.c5d">Execution, event and risk metric transparency for governance.</p>
+      </div>
+      <div class="infra-item">
+        <h3 data-i18n="infra.c6t">Infrastructure redundancy</h3>
+        <p data-i18n="infra.c6d">Multiple resilience layers and fallback paths for operational continuity.</p>
+      </div>
+    </div>
+
+    <div class="venues reveal">
+      <div class="venues-label" data-i18n="infra.venuesLabel">Supported venues</div>
+      <div class="venues-list">
+        <div class="venue-pill" title="Binance"><svg viewBox="0 0 120 28" xmlns="http://www.w3.org/2000/svg"><g transform="translate(2, 4)"><path d="M10 0 L13 3 L10 6 L7 3 Z"/><path d="M3 7 L6 10 L3 13 L0 10 Z"/><path d="M17 7 L20 10 L17 13 L14 10 Z"/><path d="M10 8 L13 11 L10 14 L7 11 Z"/><path d="M10 14 L13 17 L10 20 L7 17 Z"/></g><text x="28" y="19" font-family="'Geist', sans-serif" font-size="13" font-weight="500" letter-spacing="-0.02em">Binance</text></svg></div>
+        <div class="venue-pill" title="Bybit"><svg viewBox="0 0 100 28" xmlns="http://www.w3.org/2000/svg"><g transform="translate(2, 6)"><rect x="0" y="0" width="14" height="16" rx="2"/><rect x="3" y="3" width="8" height="3" fill="var(--bg)"/><rect x="3" y="10" width="8" height="3" fill="var(--bg)"/></g><text x="24" y="19" font-family="'Geist', sans-serif" font-size="13" font-weight="500" letter-spacing="-0.02em">Bybit</text></svg></div>
+        <div class="venue-pill" title="Bitget"><svg viewBox="0 0 100 28" xmlns="http://www.w3.org/2000/svg"><g transform="translate(2, 4)"><path d="M10 0 L19 5 L19 15 L10 20 L1 15 L1 5 Z"/><path d="M10 4 L15 7 L15 13 L10 16 L5 13 L5 7 Z" fill="var(--bg)"/></g><text x="26" y="19" font-family="'Geist', sans-serif" font-size="13" font-weight="500" letter-spacing="-0.02em">Bitget</text></svg></div>
+        <div class="venue-pill" title="Kraken"><svg viewBox="0 0 100 28" xmlns="http://www.w3.org/2000/svg"><g transform="translate(2, 4)"><rect x="9" y="0" width="2" height="20"/><rect x="4" y="6" width="2" height="14"/><rect x="14" y="6" width="2" height="14"/><rect x="0" y="11" width="2" height="9"/><rect x="18" y="11" width="2" height="9"/><rect x="0" y="18" width="20" height="2"/></g><text x="26" y="19" font-family="'Geist', sans-serif" font-size="13" font-weight="500" letter-spacing="-0.02em">Kraken</text></svg></div>
+        <div class="venue-pill" title="Gate.io"><svg viewBox="0 0 100 28" xmlns="http://www.w3.org/2000/svg"><g transform="translate(2, 4)"><path d="M10 0 A10 10 0 1 0 20 10 L10 10 Z"/></g><text x="26" y="19" font-family="'Geist', sans-serif" font-size="13" font-weight="500" letter-spacing="-0.02em">Gate.io</text></svg></div>
+        <div class="venue-pill" title="Deribit"><svg viewBox="0 0 100 28" xmlns="http://www.w3.org/2000/svg"><g transform="translate(2, 4)"><path d="M0 10 A10 10 0 0 1 20 10 L16 10 A6 6 0 0 0 4 10 Z"/><circle cx="10" cy="10" r="3"/></g><text x="26" y="19" font-family="'Geist', sans-serif" font-size="13" font-weight="500" letter-spacing="-0.02em">Deribit</text></svg></div>
+        <div class="venue-pill" title="Hyperliquid"><svg viewBox="0 0 120 28" xmlns="http://www.w3.org/2000/svg"><g transform="translate(2, 6)"><path d="M0 0 L0 16 L3 16 L3 9 L11 9 L11 16 L14 16 L14 0 L11 0 L11 6 L3 6 L3 0 Z"/><path d="M16 8 Q20 4 24 8 T32 8" stroke="currentColor" stroke-width="1.5" fill="none"/></g><text x="52" y="19" font-family="'Geist', sans-serif" font-size="13" font-weight="500" letter-spacing="-0.02em">Hyperliquid</text></svg></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="security">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-head-meta">
+        <div class="eyebrow" data-i18n="security.eyebrow">SECURITY · 004</div>
+      </div>
+      <div>
+        <h2 data-i18n="security.title">Segregated custody. API execution.</h2>
+        <p class="lede" style="margin-top: 24px;" data-i18n="security.subtitle">HashRock operates under the SMA model — clients retain control over their accounts and sub-accounts while strategies execute through controlled API permissions.</p>
+      </div>
+    </div>
+
+    <div class="security-grid">
+      <div class="reveal">
+        <ul class="checklist">
+          <li><span class="check"><svg viewBox="0 0 10 10" fill="none"><path d="M1 5l3 3 5-6" stroke="#7390b5" stroke-width="1.5"/></svg></span><span data-i18n="security.l1">No balance transfer to HashRock</span></li>
+          <li><span class="check"><svg viewBox="0 0 10 10" fill="none"><path d="M1 5l3 3 5-6" stroke="#7390b5" stroke-width="1.5"/></svg></span><span data-i18n="security.l2">Accounts and sub-accounts held by the client</span></li>
+          <li><span class="check"><svg viewBox="0 0 10 10" fill="none"><path d="M1 5l3 3 5-6" stroke="#7390b5" stroke-width="1.5"/></svg></span><span data-i18n="security.l3">Trade-permission APIs only</span></li>
+          <li><span class="check"><svg viewBox="0 0 10 10" fill="none"><path d="M1 5l3 3 5-6" stroke="#7390b5" stroke-width="1.5"/></svg></span><span data-i18n="security.l4">No withdrawal permissions</span></li>
+          <li><span class="check"><svg viewBox="0 0 10 10" fill="none"><path d="M1 5l3 3 5-6" stroke="#7390b5" stroke-width="1.5"/></svg></span><span data-i18n="security.l5">API access revocable at any time</span></li>
+          <li><span class="check"><svg viewBox="0 0 10 10" fill="none"><path d="M1 5l3 3 5-6" stroke="#7390b5" stroke-width="1.5"/></svg></span><span data-i18n="security.l6">Real-time operational monitoring</span></li>
+        </ul>
+      </div>
+
+      <div class="reveal">
+        <div class="permissions-table">
+          <div class="permissions-head">
+            <div data-i18n="security.permission">Permission</div>
+            <div data-i18n="security.status">Status</div>
+          </div>
+          <div class="permissions-row"><span class="key">read_account</span><span class="status allowed" data-i18n="security.allowed">allowed</span></div>
+          <div class="permissions-row"><span class="key">spot_trading</span><span class="status allowed" data-i18n="security.allowed">allowed</span></div>
+          <div class="permissions-row"><span class="key">futures_trading</span><span class="status allowed" data-i18n="security.allowed">allowed</span></div>
+          <div class="permissions-row"><span class="key">options_trading</span><span class="status allowed" data-i18n="security.allowed">allowed</span></div>
+          <div class="permissions-row"><span class="key">withdraw</span><span class="status denied" data-i18n="security.blocked">blocked</span></div>
+          <div class="permissions-row"><span class="key">transfer_out</span><span class="status denied" data-i18n="security.blocked">blocked</span></div>
+        </div>
+        <div class="security-note" data-i18n="security.note">Assets remain under client control at all times. HashRock acts as the systematic operator of the strategy, never as custodian.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sma">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-head-meta">
+        <div class="eyebrow" data-i18n="sma.eyebrow">SMA · 005</div>
+      </div>
+      <div>
+        <h2 data-i18n="sma.title">The Separately Managed Account model — four steps.</h2>
+        <p class="lede" style="margin-top: 24px;" data-i18n="sma.subtitle">Institutional clients retain transparency, asset segregation and operational control while accessing HashRock's infrastructure and systematic strategies.</p>
+      </div>
+    </div>
+
+    <div class="process-list reveal">
+      <div class="process-step">
+        <div class="process-num">01 / 04</div>
+        <div class="process-title" data-i18n="sma.s1t">Institutional diagnosis</div>
+        <div class="process-desc" data-i18n="sma.s1d">We map the client's profile, objectives, operational constraints and desired structure before any engagement begins.</div>
+      </div>
+      <div class="process-step">
+        <div class="process-num">02 / 04</div>
+        <div class="process-title" data-i18n="sma.s2t">Account & API setup</div>
+        <div class="process-desc" data-i18n="sma.s2d">The client keeps its accounts or sub-accounts and grants controlled trading permissions through API keys.</div>
+      </div>
+      <div class="process-step">
+        <div class="process-num">03 / 04</div>
+        <div class="process-title" data-i18n="sma.s3t">Strategy activation</div>
+        <div class="process-desc" data-i18n="sma.s3d">HashRock configures parameters, risk limits and execution infrastructure tailored to the mandate.</div>
+      </div>
+      <div class="process-step">
+        <div class="process-num">04 / 04</div>
+        <div class="process-title" data-i18n="sma.s4t">Monitoring & reporting</div>
+        <div class="process-desc" data-i18n="sma.s4d">Continuous oversight of performance, exposure, risk metrics and trading operations with transparent reporting.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-head-meta">
+        <div class="eyebrow" data-i18n="faq.eyebrow">FAQ · 006</div>
+      </div>
+      <div>
+        <h2 data-i18n="faq.title">Frequently asked questions.</h2>
+        <p class="lede" style="margin-top: 24px;" data-i18n="faq.subtitle">Common questions from institutional investors evaluating HashRock. For anything else, contact us directly.</p>
+      </div>
+    </div>
+
+    <div class="faq-list reveal">
+      <details class="faq-item">
+        <summary><span class="faq-num">Q/01</span><span class="faq-q" data-i18n="faq.q1">How is custody handled under the SMA model?</span><span class="faq-icon"></span></summary>
+        <div class="faq-a" data-i18n="faq.a1">Under the Separately Managed Account model, the client retains full custody of their assets. Funds remain on the client's own exchange accounts or sub-accounts. HashRock receives only API keys with trade permissions — no withdrawal or transfer rights — and never holds, moves or controls client capital.</div>
+      </details>
+      <details class="faq-item">
+        <summary><span class="faq-num">Q/02</span><span class="faq-q" data-i18n="faq.q2">What is the minimum allocation to start?</span><span class="faq-icon"></span></summary>
+        <div class="faq-a" data-i18n="faq.a2">HashRock operates with institutional clients, family offices, proprietary desks and qualified investors. Minimum allocations vary by strategy and mandate. Smaller allocations may be considered for strategic relationships. Specific terms are discussed during the institutional diagnosis phase.</div>
+      </details>
+      <details class="faq-item">
+        <summary><span class="faq-num">Q/03</span><span class="faq-q" data-i18n="faq.q3">Which venues and exchanges are supported?</span><span class="faq-icon"></span></summary>
+        <div class="faq-a" data-i18n="faq.a3">HashRock supports execution across Binance, Bybit, Bitget, Kraken, Gate.io, Deribit and Hyperliquid. Additional venues can be integrated based on mandate, regulatory considerations and operational requirements.</div>
+      </details>
+      <details class="faq-item">
+        <summary><span class="faq-num">Q/04</span><span class="faq-q" data-i18n="faq.q4">How is performance reported and verified?</span><span class="faq-icon"></span></summary>
+        <div class="faq-a" data-i18n="faq.a4">Clients receive transparent operational reporting covering execution, exposure, P&L and risk metrics. Because trades occur directly on the client's exchange accounts, performance is independently verifiable on-chain and through exchange records — there is no opaque pooled vehicle.</div>
+      </details>
+      <details class="faq-item">
+        <summary><span class="faq-num">Q/05</span><span class="faq-q" data-i18n="faq.q5">What happens if I want to exit?</span><span class="faq-icon"></span></summary>
+        <div class="faq-a" data-i18n="faq.a5">Clients can revoke API access at any moment, on their side, without notice or approval. There are no lock-up periods. Positions can be unwound progressively to minimise market impact. Capital remains continuously available on the client's accounts.</div>
+      </details>
+      <details class="faq-item">
+        <summary><span class="faq-num">Q/06</span><span class="faq-q" data-i18n="faq.q6">Are the strategies truly market-neutral?</span><span class="faq-icon"></span></summary>
+        <div class="faq-a" data-i18n="faq.a6">The core strategies — funding rate arbitrage, cash-and-carry, basis trading, cross-exchange arbitrage — are designed to be delta-neutral with hedged directional exposure. No strategy is risk-free: residual basis risk, funding regime shifts, venue-specific risk and operational risk remain. Position limits and continuous monitoring are enforced systematically.</div>
+      </details>
+      <details class="faq-item">
+        <summary><span class="faq-num">Q/07</span><span class="faq-q" data-i18n="faq.q7">How are fees structured?</span><span class="faq-icon"></span></summary>
+        <div class="faq-a" data-i18n="faq.a7">HashRock uses a performance-based fee structure aligned with client outcomes — typically a combination of management fee and performance fee, calculated on a high-watermark basis. Specific terms are defined per mandate and disclosed in full before engagement.</div>
+      </details>
+      <details class="faq-item">
+        <summary><span class="faq-num">Q/08</span><span class="faq-q" data-i18n="faq.q8">Is HashRock regulated?</span><span class="faq-icon"></span></summary>
+        <div class="faq-a" data-i18n="faq.a8">HashRock operates across three jurisdictions and structures each engagement according to the applicable regulatory framework. Regulatory status, licensing and counterparty arrangements are reviewed in detail during onboarding.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-head-meta">
+        <div class="eyebrow" data-i18n="contact.eyebrow">CONTACT · 007</div>
+      </div>
+      <div>
+        <h2 data-i18n="contact.title">Talk to the team.</h2>
+        <p class="lede" style="margin-top: 24px;" data-i18n="contact.subtitle">Tell us about your structure and interest. Our team will evaluate the best path for an institutional conversation.</p>
+      </div>
+    </div>
+
+    <div class="contact-grid">
+      <form class="contact-form reveal" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+        <!-- Web3Forms access key -->
+        <input type="hidden" name="access_key" value="86d6c560-0a7c-499d-831f-0960534cec21" />
+        <input type="hidden" name="subject" value="New HashRock contact request" />
+        <input type="hidden" name="from_name" value="HashRock Website" />
+        <!-- Anti-spam honeypot (campo escondido — bots preenchem, humanos não) -->
+        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" />
+
+        <div class="form-field"><label data-i18n="contact.name">Name</label><input type="text" name="name" required /></div>
+        <div class="form-field"><label data-i18n="contact.email">Email</label><input type="email" name="email" required /></div>
+        <div class="form-field full"><label data-i18n="contact.company">Company</label><input type="text" name="company" required /></div>
+        <div class="form-field"><label data-i18n="contact.country">Country</label><input type="text" name="country" required /></div>
+        <div class="form-field">
+          <label data-i18n="contact.investorType">Investor type</label>
+          <select name="investorType" data-i18n-select="contact.investorTypes" required></select>
+        </div>
+        <div class="form-field">
+          <label data-i18n="contact.capital">Estimated capital</label>
+          <select name="capital" data-i18n-select="contact.capitals" required></select>
+        </div>
+        <div class="form-field">
+          <label data-i18n="contact.interest">Primary interest</label>
+          <select name="interest" data-i18n-select="contact.interests" required></select>
+        </div>
+        <div class="form-field full"><label data-i18n="contact.message">Message</label><textarea name="message" rows="4" required></textarea></div>
+        <div class="form-consent">
+          <input type="checkbox" id="consent" name="consent" required />
+          <label for="consent" style="text-transform: none; letter-spacing: 0; font-family: inherit; font-size: 13px; color: var(--fg-muted);" data-i18n="contact.consent">I understand this communication is informational only and does not constitute an investment offer.</label>
+        </div>
+        <div class="form-field full">
+          <button type="submit" class="btn btn-primary btn-lg" id="contactSubmit">
+            <span data-i18n="contact.submit">Send request</span>
+          </button>
+          <div class="form-status" id="contactStatus" aria-live="polite"></div>
+        </div>
+      </form>
+
+      <aside class="contact-aside reveal">
+        <div>
+          <div class="contact-aside-label" style="margin-bottom: 12px;" data-i18n="contact.institutional">Institutional contact</div>
+          <div class="contact-aside-info">
+            <strong>HashRock</strong>
+            7345 W Sand Lake Road,<br/>
+            Suite 210, Orlando,<br/>
+            FL 32819 · USA
+          </div>
+          <div class="contact-channels">
+            <a href="mailto:contact@hashrock.net" class="contact-channel" aria-label="Email">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="m22 7-10 5L2 7"/>
+              </svg>
+              <span>contact@hashrock.net</span>
+            </a>
+            <a href="https://wa.me/554192235592" target="_blank" rel="noopener" class="contact-channel" aria-label="WhatsApp +55 (41) 9223-5592">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0 0 20.464 3.488"/>
+              </svg>
+              <span>WhatsApp +55 (41) 9223-5592</span>
+            </a>
+            <a href="https://www.linkedin.com/company/hashrocktrade" target="_blank" rel="noopener" class="contact-channel" aria-label="Linkedin">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+              </svg>
+              <span>Linkedin</span>
+            </a>
+          </div>
+        </div>
+        <div>
+          <div class="contact-aside-label" style="margin-bottom: 12px;" data-i18n="contact.audience">Audience</div>
+          <div class="contact-aside-info" data-i18n="contact.audienceText">This form is informational and directed at institutional and qualified clients only.</div>
+        </div>
+        <div>
+          <div class="contact-aside-label" style="margin-bottom: 12px;" data-i18n="contact.response">Response time</div>
+          <div class="contact-aside-info">
+            <strong>24h</strong>
+            <span data-i18n="contact.responseText">We review every request and respond personally.</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand-block">
+        <a href="#top" class="brand footer-brand" aria-label="HashRock">
+          <img src="data:image/jpeg;base64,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EREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERB//Z" alt="HashRock" />
+        </a>
+        <p class="footer-tagline" data-i18n="footer.tagline">Systematic Crypto Strategies</p>
+        <p class="footer-address">7345 W Sand Lake Road, Suite 210, Orlando, FL 32819</p>
+        <div class="footer-contacts">
+          <a href="mailto:contact@hashrock.net" class="footer-contact-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="2"/>
+              <path d="m22 7-10 5L2 7"/>
+            </svg>
+            contact@hashrock.net
+          </a>
+          <a href="https://wa.me/554192235592" target="_blank" rel="noopener" class="footer-contact-link" aria-label="WhatsApp +55 (41) 9223-5592">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0 0 20.464 3.488"/>
+            </svg>
+            WhatsApp +55 (41) 9223-5592
+          </a>
+          <a href="https://www.linkedin.com/company/hashrocktrade" target="_blank" rel="noopener" class="footer-contact-link" aria-label="Linkedin">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+            </svg>
+            Linkedin
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.firm">Firm</h4>
+        <ul>
+          <li><a href="#performance" data-i18n="nav.performance">Performance</a></li>
+          <li><a href="#strategy" data-i18n="nav.strategy">Strategy</a></li>
+          <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.platform">Platform</h4>
+        <ul>
+          <li><a href="#infrastructure" data-i18n="nav.infrastructure">Infrastructure</a></li>
+          <li><a href="#security" data-i18n="nav.security">Security</a></li>
+          <li><a href="#sma" data-i18n="nav.sma">SMA model</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.access">Access</h4>
+        <ul>
+          <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+          <li><a href="/login" data-i18n="nav.login">Login</a></li>
+          <li><a href="#" data-i18n="footer.terms">Terms</a></li>
+          <li><a href="#" data-i18n="footer.privacy">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-wordmark">HashRock</div>
+
+    <div class="footer-disclaimer" data-i18n="footer.disclaimer">
+      HashRock does not offer services to the retail public. This site is for informational purposes only and does not constitute an investment recommendation, public offering, solicitation or guarantee of returns. Digital assets involve risk, including loss of capital.
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 HashRock</span>
+      <span>v7.0 · Build 2026.05</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ========== I18N DICTIONARY ========== */
+const I18N = {
+  en: {
+    meta: { title: "HashRock | Systematic Crypto Strategies", description: "HashRock is a systematic crypto trading firm focused on quantitative strategies, SMA model, delta-neutral arbitrage, and institutional infrastructure for digital assets." },
+    nav: { performance: "Performance", strategy: "Strategy", infrastructure: "Infrastructure", security: "Security", sma: "SMA", faq: "FAQ", contact: "Contact", login: "Login", cta: "Contact us" },
+    hero: {
+      badge: "CRYPTO ARBITRAGE · MARKET-NEUTRAL · SMA",
+      title: "Professional access to market-neutral strategies in digital assets.",
+      subtitle: "Access market-neutral strategies developed to capture recurring opportunities in funding rate arbitrage, cash-and-carry and cross-exchange arbitrage, with automated execution, risk control and operational transparency. SMA model with API execution on segregated accounts and margin support in USDT, USDC, BTC and ETH.",
+      primaryCta: "Talk to the team",
+      secondaryCta: "View strategy"
+    },
+    terminal: {
+      title: "PROPRIETARY TERMINAL",
+      status: "> strategy status", active: "ACTIVE",
+      profile: "> risk profile",
+      execution: "> execution",
+      custody: "> custody",
+      c1: "> monitoring funding spreads",
+      c2: "> directional exposure hedge",
+      c3: "> inefficiency capture", c3v: "ACTIVE",
+      c4: "> risk engine",
+      monitoring: "MONITORING",
+      apyLabel: "APY (estimated)"
+    },
+    metrics: {
+      m1: "months track record", m2: "active SMAs", m3: "jurisdictions",
+      m4: "historical Sharpe", m5: "avg monthly volatility", m6: "max drawdown",
+      disclaimer: "Historical data · Past performance does not guarantee future results"
+    },
+    performance: {
+      eyebrow: "PERFORMANCE · 001",
+      title: "Verifiable historical performance.",
+      subtitle: "Systematic strategies operated across multiple market cycles, with focus on risk control, automated execution and reduced directional exposure.",
+      s1: "Avg monthly return", s2: "Historical Sharpe", s3: "Monthly volatility",
+      s4: "Max drawdown", s5: "APY (estimated)", s6: "Period analysed"
+    },
+    strategy: {
+      eyebrow: "STRATEGY · 002",
+      title: "Market-neutral strategies in digital assets.",
+      subtitle: "HashRock seeks to capture structural inefficiencies across spot, futures, perpetuals, options, and decentralised venues — while maintaining systematic control of exposure and operational risk.",
+      c1t: "Funding rate arbitrage", c1d: "Capturing funding differentials with controlled exposure and systematic execution.",
+      c2t: "Cash-and-carry", c2d: "Market-neutral structuring between spot and futures based on basis and liquidity conditions.",
+      c3t: "Cross-exchange arbitrage", c3d: "Multi-venue execution to exploit inefficiencies between exchanges, with routing and risk overlays.",
+      c4t: "Basis trading", c4d: "Monitoring and execution across basis curves for compression and expansion scenarios.",
+      c5t: "Tokenised equities arbitrage", c5d: "Strategies in tokenised markets according to mandate and operational availability.",
+      c6t: "CEX/DEX arbitrage", c6d: "Operating between centralised and decentralised venues with operational controls and reconciliation."
+    },
+    infra: {
+      eyebrow: "INFRASTRUCTURE · 003",
+      title: "Proprietary execution infrastructure.",
+      subtitle: "HashRock uses proprietary infrastructure for monitoring, execution, reconciliation and risk control across multiple exchanges.",
+      c1t: "Trading APIs", c1d: "Integration with multiple venues and granular permission controls per account/sub-account.",
+      c2t: "Multi-exchange execution", c2d: "24/7 routing and execution with focus on operational robustness and latency.",
+      c3t: "Real-time monitoring", c3d: "Observability of positions, orders and risk with continuous validation pipelines.",
+      c4t: "Exposure control", c4d: "Notional limits, per-trade risk caps and contingency policies.",
+      c5t: "Operational reporting", c5d: "Execution, event and risk metric transparency for governance.",
+      c6t: "Infrastructure redundancy", c6d: "Multiple resilience layers and fallback paths for operational continuity.",
+      venuesLabel: "Supported venues"
+    },
+    security: {
+      eyebrow: "SECURITY · 004",
+      title: "Segregated custody. API execution.",
+      subtitle: "HashRock operates under the SMA model — clients retain control over their accounts and sub-accounts while strategies execute through controlled API permissions.",
+      l1: "No balance transfer to HashRock",
+      l2: "Accounts and sub-accounts held by the client",
+      l3: "Trade-permission APIs only",
+      l4: "No withdrawal permissions",
+      l5: "API access revocable at any time",
+      l6: "Real-time operational monitoring",
+      permission: "Permission", status: "Status", allowed: "allowed", blocked: "blocked",
+      note: "Assets remain under client control at all times. HashRock acts as the systematic operator of the strategy, never as custodian."
+    },
+    sma: {
+      eyebrow: "SMA · 005",
+      title: "The Separately Managed Account model — four steps.",
+      subtitle: "Institutional clients retain transparency, asset segregation and operational control while accessing HashRock's infrastructure and systematic strategies.",
+      s1t: "Institutional diagnosis", s1d: "We map the client's profile, objectives, operational constraints and desired structure before any engagement begins.",
+      s2t: "Account & API setup", s2d: "The client keeps its accounts or sub-accounts and grants controlled trading permissions through API keys.",
+      s3t: "Strategy activation", s3d: "HashRock configures parameters, risk limits and execution infrastructure tailored to the mandate.",
+      s4t: "Monitoring & reporting", s4d: "Continuous oversight of performance, exposure, risk metrics and trading operations with transparent reporting."
+    },
+    faq: {
+      eyebrow: "FAQ · 006",
+      title: "Frequently asked questions.",
+      subtitle: "Common questions from institutional investors evaluating HashRock. For anything else, contact us directly.",
+      q1: "How is custody handled under the SMA model?",
+      a1: "Under the Separately Managed Account model, the client retains full custody of their assets. Funds remain on the client's own exchange accounts or sub-accounts. HashRock receives only API keys with trade permissions — no withdrawal or transfer rights — and never holds, moves or controls client capital.",
+      q2: "What is the minimum allocation to start?",
+      a2: "HashRock operates with institutional clients, family offices, proprietary desks and qualified investors. Minimum allocations vary by strategy and mandate. Smaller allocations may be considered for strategic relationships. Specific terms are discussed during the institutional diagnosis phase.",
+      q3: "Which venues and exchanges are supported?",
+      a3: "HashRock supports execution across Binance, Bybit, Bitget, Kraken, Gate.io, Deribit and Hyperliquid. Additional venues can be integrated based on mandate, regulatory considerations and operational requirements.",
+      q4: "How is performance reported and verified?",
+      a4: "Clients receive transparent operational reporting covering execution, exposure, P&L and risk metrics. Because trades occur directly on the client's exchange accounts, performance is independently verifiable on-chain and through exchange records — there is no opaque pooled vehicle.",
+      q5: "What happens if I want to exit?",
+      a5: "Clients can revoke API access at any moment, on their side, without notice or approval. There are no lock-up periods. Positions can be unwound progressively to minimise market impact. Capital remains continuously available on the client's accounts.",
+      q6: "Are the strategies truly market-neutral?",
+      a6: "The core strategies — funding rate arbitrage, cash-and-carry, basis trading, cross-exchange arbitrage — are designed to be delta-neutral with hedged directional exposure. No strategy is risk-free: residual basis risk, funding regime shifts, venue-specific risk and operational risk remain. Position limits and continuous monitoring are enforced systematically.",
+      q7: "How are fees structured?",
+      a7: "HashRock uses a performance-based fee structure aligned with client outcomes — typically a combination of management fee and performance fee, calculated on a high-watermark basis. Specific terms are defined per mandate and disclosed in full before engagement.",
+      q8: "Is HashRock regulated?",
+      a8: "HashRock operates across three jurisdictions and structures each engagement according to the applicable regulatory framework. Regulatory status, licensing and counterparty arrangements are reviewed in detail during onboarding."
+    },
+    contact: {
+      eyebrow: "CONTACT · 007",
+      title: "Talk to the team.",
+      subtitle: "Tell us about your structure and interest. Our team will evaluate the best path for an institutional conversation.",
+      name: "Name", email: "Email", company: "Company", country: "Country",
+      investorType: "Investor type", capital: "Estimated capital", interest: "Primary interest",
+      message: "Message",
+      consent: "I understand this communication is informational only and does not constitute an investment offer.",
+      submit: "Send request",
+      sending: "Sending…",
+      success: "Request received. Our team will be in touch.",
+      error: "Couldn't send. Please try again or email contact@hashrock.net directly.",
+      institutional: "Institutional contact",
+      audience: "Audience",
+      audienceText: "This form is informational and directed at institutional and qualified clients only.",
+      response: "Response time",
+      responseText: "We review every request and respond personally.",
+      investorTypes: ["Select...", "Institutional investor", "Family Office", "Proprietary desk", "Fund manager", "Crypto company", "Other"],
+      capitals: ["Select...", "Below US$250k", "US$250k – US$1M", "US$1M – US$5M", "Above US$5M"],
+      interests: ["Select...", "SMA", "Arbitrage", "Funding strategies", "CEX/DEX arbitrage", "Infrastructure", "Institutional partnership", "Other"]
+    },
+    footer: {
+      tagline: "Systematic Crypto Strategies",
+      firm: "Firm", platform: "Platform", access: "Access",
+      terms: "Terms", privacy: "Privacy",
+      disclaimer: "HashRock does not offer services to the retail public. This site is for informational purposes only and does not constitute an investment recommendation, public offering, solicitation or guarantee of returns. Digital assets involve risk, including loss of capital."
+    }
+  },
+  pt: {
+    meta: { title: "HashRock | Estratégias Sistemáticas em Cripto", description: "HashRock é uma systematic crypto trading firm focada em estratégias quantitativas, modelo SMA, arbitragem delta-neutral e infraestrutura institucional para ativos digitais." },
+    nav: { performance: "Performance", strategy: "Estratégia", infrastructure: "Infraestrutura", security: "Segurança", sma: "SMA", faq: "FAQ", contact: "Contato", login: "Login", cta: "Fale conosco" },
+    hero: {
+      badge: "ARBITRAGEM CRIPTO · MARKET-NEUTRAL · SMA",
+      title: "Acesso profissional a estratégias market-neutral em ativos digitais.",
+      subtitle: "Acesse estratégias market-neutral desenvolvidas para capturar oportunidades recorrentes em funding rate arbitrage, cash-and-carry e cross-exchange arbitrage, com execução automatizada, controle de risco e transparência operacional. Modelo SMA com execução via API em contas segregadas e suporte a margem em USDT, USDC, BTC e ETH.",
+      primaryCta: "Fale com a equipe",
+      secondaryCta: "Conheça a estratégia"
+    },
+    terminal: {
+      title: "TERMINAL PROPRIETÁRIO",
+      status: "> status da estratégia", active: "ATIVA",
+      profile: "> perfil de risco",
+      execution: "> execução",
+      custody: "> custódia",
+      c1: "> monitorando funding spreads",
+      c2: "> hedge de exposição direcional",
+      c3: "> captura de ineficiências", c3v: "ATIVO",
+      c4: "> risk engine",
+      monitoring: "MONITORANDO",
+      apyLabel: "APY (estimado)"
+    },
+    metrics: {
+      m1: "meses · track record", m2: "SMAs ativos", m3: "jurisdições",
+      m4: "Sharpe histórico", m5: "volatilidade média mensal", m6: "drawdown máximo",
+      disclaimer: "Dados históricos · Performance passada não representa garantia de resultados futuros"
+    },
+    performance: {
+      eyebrow: "PERFORMANCE · 001",
+      title: "Performance histórica verificável.",
+      subtitle: "Estratégias sistemáticas operadas em múltiplos ciclos de mercado, com foco em controle de risco, execução automatizada e exposição direcional reduzida.",
+      s1: "Retorno médio mensal", s2: "Sharpe histórico", s3: "Volatilidade média mensal",
+      s4: "Drawdown máximo", s5: "APY anualizado (estim.)", s6: "Período analisado"
+    },
+    strategy: {
+      eyebrow: "ESTRATÉGIA · 002",
+      title: "Estratégias market-neutral em ativos digitais.",
+      subtitle: "A HashRock busca capturar ineficiências estruturais entre mercados spot, futuros, perpétuos, opções e venues descentralizadas, mantendo controle sistemático de exposição e risco operacional.",
+      c1t: "Funding rate arbitrage", c1d: "Captura de diferenciais de funding com controle de exposição e execução sistemática.",
+      c2t: "Cash-and-carry", c2d: "Estruturação market-neutral entre spot e futuros conforme condições de basis e liquidez.",
+      c3t: "Cross-exchange arbitrage", c3d: "Execução multi-venue para explorar ineficiências entre exchanges, com roteamento e risco.",
+      c4t: "Basis trading", c4d: "Monitoramento e execução em curvas de basis para cenários de compressão e expansão.",
+      c5t: "Tokenized equities arbitrage", c5d: "Estratégias em mercados tokenizados conforme mandato e disponibilidade operacional.",
+      c6t: "CEX/DEX arbitrage", c6d: "Operação entre venues centralizadas e descentralizadas com controle operacional e reconciliação."
+    },
+    infra: {
+      eyebrow: "INFRAESTRUTURA · 003",
+      title: "Infraestrutura própria de execução.",
+      subtitle: "A HashRock utiliza infraestrutura própria para monitoramento, execução, reconciliação e controle de risco em múltiplas exchanges.",
+      c1t: "APIs de negociação", c1d: "Integração com múltiplas venues e controles de permissão por conta/subconta.",
+      c2t: "Execução multi-exchange", c2d: "Roteamento e execução 24/7 com foco em robustez operacional e latência.",
+      c3t: "Monitoramento em tempo real", c3d: "Observabilidade de posições, ordens e risco com validações contínuas.",
+      c4t: "Controle de exposição", c4d: "Limites de notional, risco por trade e políticas de contingência.",
+      c5t: "Relatórios operacionais", c5d: "Transparência de execução, eventos e métricas para governança.",
+      c6t: "Redundância de infraestrutura", c6d: "Camadas de resiliência e fallback para continuidade operacional.",
+      venuesLabel: "Venues suportadas"
+    },
+    security: {
+      eyebrow: "SEGURANÇA · 004",
+      title: "Custódia segregada. Execução via API.",
+      subtitle: "A HashRock opera via modelo SMA, no qual o cliente mantém controle sobre suas contas ou subcontas, enquanto a estratégia é executada por permissões controladas de API.",
+      l1: "Sem transferência de saldo para a HashRock",
+      l2: "Contas e subcontas em nome do cliente",
+      l3: "APIs com permissão de negociação",
+      l4: "Sem permissão de saque",
+      l5: "Revogação de API a qualquer momento",
+      l6: "Monitoramento operacional em tempo real",
+      permission: "Permissão", status: "Status", allowed: "permitido", blocked: "bloqueado",
+      note: "Os ativos permanecem sob controle do cliente. A HashRock atua como operadora sistemática da estratégia, não como custodiante."
+    },
+    sma: {
+      eyebrow: "SMA · 005",
+      title: "Modelo SMA para clientes institucionais.",
+      subtitle: "O modelo Separately Managed Account permite que clientes institucionais mantenham transparência, segregação patrimonial e controle operacional, enquanto acessam a infraestrutura e as estratégias sistemáticas da HashRock.",
+      s1t: "Diagnóstico institucional", s1d: "Entendemos o perfil do cliente, objetivos, restrições operacionais e estrutura desejada.",
+      s2t: "Setup de contas e APIs", s2d: "O cliente mantém suas contas ou subcontas e libera permissões controladas de negociação.",
+      s3t: "Ativação da estratégia", s3d: "A HashRock configura parâmetros, limites de risco e infraestrutura de execução.",
+      s4t: "Monitoramento e reporting", s4d: "Acompanhamento contínuo de performance, exposição, risco e operações."
+    },
+    faq: {
+      eyebrow: "FAQ · 006",
+      title: "Perguntas frequentes.",
+      subtitle: "Dúvidas comuns de investidores institucionais avaliando a HashRock. Para qualquer outra coisa, fale conosco diretamente.",
+      q1: "Como funciona a custódia no modelo SMA?",
+      a1: "No modelo Separately Managed Account, o cliente mantém custódia total dos seus ativos. Os fundos permanecem nas próprias contas ou subcontas do cliente nas exchanges. A HashRock recebe apenas chaves de API com permissão de negociação — sem direitos de saque ou transferência — e nunca detém, movimenta ou controla o capital do cliente.",
+      q2: "Qual é a alocação mínima para começar?",
+      a2: "A HashRock opera com clientes institucionais, family offices, mesas proprietárias e investidores qualificados. As alocações mínimas variam conforme estratégia e mandato. Alocações menores podem ser consideradas em relações estratégicas. Termos específicos são discutidos na fase de diagnóstico institucional.",
+      q3: "Quais venues e exchanges são suportadas?",
+      a3: "A HashRock suporta execução em Binance, Bybit, Bitget, Kraken, Gate.io, Deribit e Hyperliquid. Venues adicionais podem ser integradas conforme mandato, considerações regulatórias e requisitos operacionais.",
+      q4: "Como a performance é reportada e verificada?",
+      a4: "Os clientes recebem relatórios operacionais transparentes cobrindo execução, exposição, P&L e métricas de risco. Como as operações acontecem diretamente nas contas do cliente nas exchanges, a performance é verificável de forma independente on-chain e via registros da exchange — não existe veículo agregado opaco.",
+      q5: "O que acontece se eu quiser sair?",
+      a5: "Os clientes podem revogar o acesso da API a qualquer momento, do seu lado, sem aviso ou aprovação. Não há períodos de lock-up. Posições podem ser desfeitas progressivamente para minimizar impacto no mercado. O capital permanece continuamente disponível nas contas do cliente.",
+      q6: "As estratégias são realmente market-neutral?",
+      a6: "As estratégias centrais — funding rate arbitrage, cash-and-carry, basis trading, cross-exchange arbitrage — são desenhadas para serem delta-neutral, com exposição direcional hedgeada. Nenhuma estratégia é livre de risco: risco residual de basis, mudanças de regime de funding, risco específico de venue e risco operacional permanecem. Limites de posição e monitoramento contínuo são aplicados sistematicamente.",
+      q7: "Como os fees são estruturados?",
+      a7: "A HashRock usa uma estrutura de fees baseada em performance, alinhada com os resultados do cliente — tipicamente uma combinação de management fee e performance fee, calculada em base high-watermark. Termos específicos são definidos por mandato e divulgados integralmente antes do engajamento.",
+      q8: "A HashRock é regulada?",
+      a8: "A HashRock opera em três jurisdições e estrutura cada engajamento conforme o framework regulatório aplicável. Status regulatório, licenciamento e arranjos com contrapartes são revisados em detalhes no onboarding."
+    },
+    contact: {
+      eyebrow: "CONTATO · 007",
+      title: "Fale com a equipe.",
+      subtitle: "Conte um pouco sobre sua estrutura e interesse. Nossa equipe avaliará o melhor caminho para uma conversa institucional.",
+      name: "Nome", email: "E-mail", company: "Empresa", country: "País",
+      investorType: "Tipo de investidor", capital: "Capital estimado", interest: "Interesse principal",
+      message: "Mensagem",
+      consent: "Entendo que esta comunicação é apenas informativa e não constitui oferta de investimento.",
+      submit: "Enviar solicitação",
+      sending: "Enviando…",
+      success: "Solicitação recebida. Nossa equipe entrará em contato.",
+      error: "Não foi possível enviar. Tente novamente ou envie um email direto para contact@hashrock.net.",
+      institutional: "Contato institucional",
+      audience: "Audiência",
+      audienceText: "Este formulário é apenas informativo e direcionado a clientes institucionais e qualificados.",
+      response: "Tempo de resposta",
+      responseText: "Analisamos cada solicitação e respondemos pessoalmente.",
+      investorTypes: ["Selecionar...", "Investidor institucional", "Family Office", "Mesa proprietária", "Gestor de fundo", "Empresa cripto", "Outro"],
+      capitals: ["Selecionar...", "Abaixo de US$250k", "US$250k – US$1M", "US$1M – US$5M", "Acima de US$5M"],
+      interests: ["Selecionar...", "SMA", "Arbitragem", "Funding strategies", "CEX/DEX arbitrage", "Infraestrutura", "Parceria institucional", "Outro"]
+    },
+    footer: {
+      tagline: "Estratégias Sistemáticas em Cripto",
+      firm: "Empresa", platform: "Plataforma", access: "Acesso",
+      terms: "Termos", privacy: "Privacidade",
+      disclaimer: "A HashRock não oferece serviços ao público de varejo. Este site possui caráter exclusivamente informativo e não constitui recomendação de investimento, oferta pública, solicitação de aplicação ou promessa de rentabilidade. Ativos digitais envolvem riscos, incluindo perda de capital."
+    }
+  },
+  es: {
+    meta: { title: "HashRock | Estrategias Sistemáticas en Cripto", description: "HashRock es una systematic crypto trading firm enfocada en estrategias cuantitativas, modelo SMA, arbitraje delta-neutral e infraestructura institucional para activos digitales." },
+    nav: { performance: "Performance", strategy: "Estrategia", infrastructure: "Infraestructura", security: "Seguridad", sma: "SMA", faq: "FAQ", contact: "Contacto", login: "Acceder", cta: "Contáctanos" },
+    hero: {
+      badge: "ARBITRAJE CRIPTO · MARKET-NEUTRAL · SMA",
+      title: "Acceso profesional a estrategias market-neutral en activos digitales.",
+      subtitle: "Accede a estrategias market-neutral desarrolladas para capturar oportunidades recurrentes en funding rate arbitrage, cash-and-carry y cross-exchange arbitrage, con ejecución automatizada, control de riesgo y transparencia operacional. Modelo SMA con ejecución vía API en cuentas segregadas y soporte de margen en USDT, USDC, BTC y ETH.",
+      primaryCta: "Habla con el equipo",
+      secondaryCta: "Ver estrategia"
+    },
+    terminal: {
+      title: "TERMINAL PROPIETARIO",
+      status: "> estado de la estrategia", active: "ACTIVA",
+      profile: "> perfil de riesgo",
+      execution: "> ejecución",
+      custody: "> custodia",
+      c1: "> monitoreando funding spreads",
+      c2: "> hedge de exposición direccional",
+      c3: "> captura de ineficiencias", c3v: "ACTIVO",
+      c4: "> risk engine",
+      monitoring: "MONITOREANDO",
+      apyLabel: "APY (estimado)"
+    },
+    metrics: {
+      m1: "meses · track record", m2: "SMAs activos", m3: "jurisdicciones",
+      m4: "Sharpe histórico", m5: "volatilidad media mensual", m6: "drawdown máximo",
+      disclaimer: "Datos históricos · El desempeño pasado no garantiza resultados futuros"
+    },
+    performance: {
+      eyebrow: "PERFORMANCE · 001",
+      title: "Performance histórica verificable.",
+      subtitle: "Estrategias sistemáticas operadas en múltiples ciclos de mercado, con foco en control de riesgo, ejecución automatizada y exposición direccional reducida.",
+      s1: "Retorno medio mensual", s2: "Sharpe histórico", s3: "Volatilidad mensual",
+      s4: "Drawdown máximo", s5: "APY (estimado)", s6: "Período analizado"
+    },
+    strategy: {
+      eyebrow: "ESTRATEGIA · 002",
+      title: "Estrategias market-neutral en activos digitales.",
+      subtitle: "HashRock busca capturar ineficiencias estructurales entre mercados spot, futuros, perpetuos, opciones y venues descentralizadas, manteniendo control sistemático de exposición y riesgo operacional.",
+      c1t: "Funding rate arbitrage", c1d: "Captura de diferenciales de funding con control de exposición y ejecución sistemática.",
+      c2t: "Cash-and-carry", c2d: "Estructuración market-neutral entre spot y futuros según condiciones de basis y liquidez.",
+      c3t: "Cross-exchange arbitrage", c3d: "Ejecución multi-venue para explotar ineficiencias entre exchanges, con ruteo y riesgo.",
+      c4t: "Basis trading", c4d: "Monitoreo y ejecución en curvas de basis para escenarios de compresión y expansión.",
+      c5t: "Tokenized equities arbitrage", c5d: "Estrategias en mercados tokenizados según mandato y disponibilidad operacional.",
+      c6t: "CEX/DEX arbitrage", c6d: "Operación entre venues centralizadas y descentralizadas con controles operacionales y reconciliación."
+    },
+    infra: {
+      eyebrow: "INFRAESTRUCTURA · 003",
+      title: "Infraestructura propia de ejecución.",
+      subtitle: "HashRock utiliza infraestructura propia para monitoreo, ejecución, reconciliación y control de riesgo en múltiples exchanges.",
+      c1t: "APIs de trading", c1d: "Integración con múltiples venues y controles de permisos por cuenta/subcuenta.",
+      c2t: "Ejecución multi-exchange", c2d: "Ruteo y ejecución 24/7 con foco en robustez operacional y latencia.",
+      c3t: "Monitoreo en tiempo real", c3d: "Observabilidad de posiciones, órdenes y riesgo con validaciones continuas.",
+      c4t: "Control de exposición", c4d: "Límites de notional, riesgo por trade y políticas de contingencia.",
+      c5t: "Reportes operacionales", c5d: "Transparencia de ejecución, eventos y métricas para gobierno corporativo.",
+      c6t: "Redundancia de infraestructura", c6d: "Capas de resiliencia y fallback para continuidad operacional.",
+      venuesLabel: "Venues soportadas"
+    },
+    security: {
+      eyebrow: "SEGURIDAD · 004",
+      title: "Custodia segregada. Ejecución vía API.",
+      subtitle: "HashRock opera bajo el modelo SMA, donde el cliente mantiene control sobre sus cuentas o subcuentas, mientras la estrategia se ejecuta mediante permisos controlados de API.",
+      l1: "Sin transferencia de saldo a HashRock",
+      l2: "Cuentas y subcuentas a nombre del cliente",
+      l3: "APIs solo con permiso de trading",
+      l4: "Sin permiso de retiro",
+      l5: "API revocable en cualquier momento",
+      l6: "Monitoreo operacional en tiempo real",
+      permission: "Permiso", status: "Estado", allowed: "permitido", blocked: "bloqueado",
+      note: "Los activos permanecen bajo control del cliente en todo momento. HashRock actúa como operador sistemático de la estrategia, nunca como custodio."
+    },
+    sma: {
+      eyebrow: "SMA · 005",
+      title: "El modelo Separately Managed Account — cuatro etapas.",
+      subtitle: "Los clientes institucionales mantienen transparencia, segregación patrimonial y control operacional, mientras acceden a la infraestructura y estrategias sistemáticas de HashRock.",
+      s1t: "Diagnóstico institucional", s1d: "Mapeamos el perfil del cliente, objetivos, restricciones operacionales y estructura deseada antes de cualquier engagement.",
+      s2t: "Setup de cuentas y APIs", s2d: "El cliente mantiene sus cuentas o subcuentas y otorga permisos controlados de trading a través de API keys.",
+      s3t: "Activación de la estrategia", s3d: "HashRock configura parámetros, límites de riesgo e infraestructura de ejecución adaptada al mandato.",
+      s4t: "Monitoreo y reporting", s4d: "Supervisión continua de performance, exposición, métricas de riesgo y operaciones con reportes transparentes."
+    },
+    faq: {
+      eyebrow: "FAQ · 006",
+      title: "Preguntas frecuentes.",
+      subtitle: "Dudas comunes de inversores institucionales evaluando HashRock. Para cualquier otra cosa, contáctanos directamente.",
+      q1: "¿Cómo funciona la custodia en el modelo SMA?",
+      a1: "En el modelo Separately Managed Account, el cliente mantiene custodia total de sus activos. Los fondos permanecen en las propias cuentas o subcuentas del cliente en las exchanges. HashRock recibe solo API keys con permisos de trading — sin derechos de retiro o transferencia — y nunca posee, mueve o controla el capital del cliente.",
+      q2: "¿Cuál es la asignación mínima para empezar?",
+      a2: "HashRock opera con clientes institucionales, family offices, mesas propietarias e inversores calificados. Las asignaciones mínimas varían según estrategia y mandato. Asignaciones menores pueden ser consideradas en relaciones estratégicas. Términos específicos se discuten en la fase de diagnóstico institucional.",
+      q3: "¿Qué venues y exchanges son soportadas?",
+      a3: "HashRock soporta ejecución en Binance, Bybit, Bitget, Kraken, Gate.io, Deribit e Hyperliquid. Venues adicionales pueden ser integradas según mandato, consideraciones regulatorias y requisitos operacionales.",
+      q4: "¿Cómo se reporta y verifica la performance?",
+      a4: "Los clientes reciben reportes operacionales transparentes cubriendo ejecución, exposición, P&L y métricas de riesgo. Como las operaciones ocurren directamente en las cuentas del cliente en las exchanges, la performance es verificable de forma independiente on-chain y vía registros de la exchange — no existe vehículo agregado opaco.",
+      q5: "¿Qué pasa si quiero salir?",
+      a5: "Los clientes pueden revocar el acceso de la API en cualquier momento, de su lado, sin aviso ni aprobación. No hay períodos de lock-up. Las posiciones pueden desarmarse progresivamente para minimizar impacto en el mercado. El capital permanece continuamente disponible en las cuentas del cliente.",
+      q6: "¿Las estrategias son realmente market-neutral?",
+      a6: "Las estrategias centrales — funding rate arbitrage, cash-and-carry, basis trading, cross-exchange arbitrage — están diseñadas para ser delta-neutral, con exposición direccional hedgeada. Ninguna estrategia está libre de riesgo: riesgo residual de basis, cambios de régimen de funding, riesgo específico de venue y riesgo operacional permanecen. Límites de posición y monitoreo continuo se aplican sistemáticamente.",
+      q7: "¿Cómo se estructuran las comisiones?",
+      a7: "HashRock usa una estructura de fees basada en performance, alineada con los resultados del cliente — típicamente una combinación de management fee y performance fee, calculada en base high-watermark. Términos específicos se definen por mandato y se divulgan íntegramente antes del engagement.",
+      q8: "¿HashRock está regulada?",
+      a8: "HashRock opera en tres jurisdicciones y estructura cada engagement según el framework regulatorio aplicable. Estado regulatorio, licenciamiento y arreglos con contrapartes se revisan en detalle en el onboarding."
+    },
+    contact: {
+      eyebrow: "CONTACTO · 007",
+      title: "Habla con el equipo.",
+      subtitle: "Cuéntanos sobre tu estructura e interés. Nuestro equipo evaluará el mejor camino para una conversación institucional.",
+      name: "Nombre", email: "Email", company: "Empresa", country: "País",
+      investorType: "Tipo de inversor", capital: "Capital estimado", interest: "Interés principal",
+      message: "Mensaje",
+      consent: "Entiendo que esta comunicación es solo informativa y no constituye oferta de inversión.",
+      submit: "Enviar solicitud",
+      sending: "Enviando…",
+      success: "Solicitud recibida. Nuestro equipo se contactará.",
+      error: "No se pudo enviar. Inténtalo de nuevo o envía un email directo a contact@hashrock.net.",
+      institutional: "Contacto institucional",
+      audience: "Audiencia",
+      audienceText: "Este formulario es solo informativo y dirigido a clientes institucionales y calificados.",
+      response: "Tiempo de respuesta",
+      responseText: "Revisamos cada solicitud y respondemos personalmente.",
+      investorTypes: ["Seleccionar...", "Inversor institucional", "Family Office", "Mesa propietaria", "Gestor de fondo", "Empresa cripto", "Otro"],
+      capitals: ["Seleccionar...", "Menos de US$250k", "US$250k – US$1M", "US$1M – US$5M", "Más de US$5M"],
+      interests: ["Seleccionar...", "SMA", "Arbitraje", "Funding strategies", "CEX/DEX arbitrage", "Infraestructura", "Asociación institucional", "Otro"]
+    },
+    footer: {
+      tagline: "Estrategias Sistemáticas en Cripto",
+      firm: "Empresa", platform: "Plataforma", access: "Acceso",
+      terms: "Términos", privacy: "Privacidad",
+      disclaimer: "HashRock no ofrece servicios al público minorista. Este sitio tiene carácter exclusivamente informativo y no constituye recomendación de inversión, oferta pública, solicitud de aplicación o promesa de rentabilidad. Los activos digitales involucran riesgos, incluyendo pérdida de capital."
+    }
+  },
+  zh: {
+    meta: { title: "HashRock | 系统化加密策略", description: "HashRock 是一家系统化加密交易公司,专注于量化策略、SMA 模型、Delta 中性套利以及数字资产的机构基础设施。" },
+    nav: { performance: "业绩", strategy: "策略", infrastructure: "基础设施", security: "安全", sma: "SMA", faq: "常见问题", contact: "联系我们", login: "登录", cta: "联系我们" },
+    hero: {
+      badge: "加密套利 · 市场中性 · SMA",
+      title: "数字资产市场中性策略的专业入口。",
+      subtitle: "通过自动化执行、风险控制和操作透明度,获取在 funding rate 套利、现货期货套利和跨交易所套利中持续捕捉机会的市场中性策略。SMA 模式,通过 API 在隔离账户上执行,支持 USDT、USDC、BTC 和 ETH 的保证金。",
+      primaryCta: "联系团队",
+      secondaryCta: "查看策略"
+    },
+    terminal: {
+      title: "专有终端",
+      status: "> 策略状态", active: "运行中",
+      profile: "> 风险特征",
+      execution: "> 执行",
+      custody: "> 托管",
+      c1: "> 监控 funding 价差",
+      c2: "> 方向性敞口对冲",
+      c3: "> 捕捉低效", c3v: "运行中",
+      c4: "> 风险引擎",
+      monitoring: "监控中",
+      apyLabel: "APY(估算)"
+    },
+    metrics: {
+      m1: "个月业绩记录", m2: "运行中 SMA", m3: "司法管辖区",
+      m4: "历史夏普比率", m5: "月平均波动率", m6: "最大回撤",
+      disclaimer: "历史数据 · 过往业绩不代表未来回报的保证"
+    },
+    performance: {
+      eyebrow: "业绩 · 001",
+      title: "可验证的历史业绩。",
+      subtitle: "在多个市场周期中运行的系统化策略,专注于风险控制、自动化执行和降低方向性敞口。",
+      s1: "月平均回报", s2: "历史夏普比率", s3: "月波动率",
+      s4: "最大回撤", s5: "APY(估算)", s6: "分析期间"
+    },
+    strategy: {
+      eyebrow: "策略 · 002",
+      title: "数字资产市场中性策略。",
+      subtitle: "HashRock 致力于在现货、期货、永续合约、期权和去中心化场所之间捕捉结构性低效,同时保持对敞口和操作风险的系统化控制。",
+      c1t: "Funding rate 套利", c1d: "通过受控敞口和系统化执行捕捉 funding 差价。",
+      c2t: "现货-期货套利", c2d: "根据基差和流动性条件,在现货与期货之间进行市场中性结构化。",
+      c3t: "跨交易所套利", c3d: "多场所执行以利用交易所之间的低效,带有路由和风险叠加。",
+      c4t: "基差交易", c4d: "在基差曲线上监控和执行,适用于压缩和扩张场景。",
+      c5t: "代币化股票套利", c5d: "根据授权和操作可用性,在代币化市场中部署策略。",
+      c6t: "CEX/DEX 套利", c6d: "在中心化与去中心化场所之间运行,配备操作控制和对账。"
+    },
+    infra: {
+      eyebrow: "基础设施 · 003",
+      title: "自有执行基础设施。",
+      subtitle: "HashRock 使用自有基础设施在多个交易所进行监控、执行、对账和风险控制。",
+      c1t: "交易 API", c1d: "与多个场所集成,按账户/子账户进行精细权限控制。",
+      c2t: "多交易所执行", c2d: "7x24 小时路由和执行,专注于操作稳健性和延迟。",
+      c3t: "实时监控", c3d: "持续验证管道下对仓位、订单和风险的可观察性。",
+      c4t: "敞口控制", c4d: "名义限额、每笔交易风险上限和应急策略。",
+      c5t: "运营报告", c5d: "执行、事件和风险指标透明度,用于治理。",
+      c6t: "基础设施冗余", c6d: "多层弹性和故障转移路径,确保运营连续性。",
+      venuesLabel: "支持的交易所"
+    },
+    security: {
+      eyebrow: "安全 · 004",
+      title: "隔离托管。API 执行。",
+      subtitle: "HashRock 在 SMA 模式下运营 — 客户保留对其账户和子账户的控制权,而策略通过受控的 API 权限执行。",
+      l1: "无资金转入 HashRock",
+      l2: "账户和子账户归客户所有",
+      l3: "仅交易权限的 API",
+      l4: "无提现权限",
+      l5: "API 访问可随时撤销",
+      l6: "实时运营监控",
+      permission: "权限", status: "状态", allowed: "允许", blocked: "禁止",
+      note: "资产始终在客户控制之下。HashRock 作为策略的系统化运营方,而非托管方。"
+    },
+    sma: {
+      eyebrow: "SMA · 005",
+      title: "Separately Managed Account 模式 — 四个步骤。",
+      subtitle: "机构客户保留透明度、资产隔离和操作控制,同时访问 HashRock 的基础设施和系统化策略。",
+      s1t: "机构诊断", s1d: "在任何合作开始前,我们梳理客户的特征、目标、运营约束和期望结构。",
+      s2t: "账户和 API 设置", s2d: "客户保留其账户或子账户,并通过 API 密钥授予受控的交易权限。",
+      s3t: "策略激活", s3d: "HashRock 根据授权配置参数、风险限额和执行基础设施。",
+      s4t: "监控和报告", s4d: "对业绩、敞口、风险指标和交易运营进行持续监督,并提供透明的报告。"
+    },
+    faq: {
+      eyebrow: "常见问题 · 006",
+      title: "常见问题。",
+      subtitle: "评估 HashRock 的机构投资者常见疑问。其他事项请直接联系我们。",
+      q1: "SMA 模式下托管如何处理?",
+      a1: "在 Separately Managed Account 模式下,客户保留对其资产的完全托管权。资金保留在客户自己的交易所账户或子账户上。HashRock 仅接收具有交易权限的 API 密钥 — 没有提现或转账权 — 且从不持有、移动或控制客户资金。",
+      q2: "起始最低配置是多少?",
+      a2: "HashRock 与机构客户、家族办公室、自营交易台和合格投资者合作。最低配置因策略和授权而异。在战略关系中可考虑较小配置。具体条款在机构诊断阶段讨论。",
+      q3: "支持哪些场所和交易所?",
+      a3: "HashRock 支持在 Binance、Bybit、Bitget、Kraken、Gate.io、Deribit 和 Hyperliquid 上执行。根据授权、监管考虑和运营要求,可集成更多场所。",
+      q4: "业绩如何报告和验证?",
+      a4: "客户收到涵盖执行、敞口、损益和风险指标的透明运营报告。由于交易直接发生在客户的交易所账户上,业绩可通过链上和交易所记录独立验证 — 不存在不透明的集合工具。",
+      q5: "如果我想退出会怎样?",
+      a5: "客户可随时在自己一侧撤销 API 访问,无需通知或批准。无锁定期。仓位可逐步平仓以最小化市场冲击。资金始终在客户账户上可用。",
+      q6: "策略是否真的市场中性?",
+      a6: "核心策略 — funding rate 套利、现货-期货套利、基差交易、跨交易所套利 — 旨在 Delta 中性,方向性敞口经过对冲。没有策略是无风险的:残余基差风险、funding 体制变化、特定场所风险和操作风险仍然存在。仓位限额和持续监控被系统化执行。",
+      q7: "费用如何构成?",
+      a7: "HashRock 采用与客户结果相一致的基于绩效的费用结构 — 通常是管理费和绩效费的组合,按高水位线计算。具体条款按授权定义,并在合作开始前完整披露。",
+      q8: "HashRock 受监管吗?",
+      a8: "HashRock 在三个司法管辖区运营,并根据适用的监管框架构建每项合作。监管状态、牌照和对手方安排在入职时进行详细审核。"
+    },
+    contact: {
+      eyebrow: "联系 · 007",
+      title: "联系团队。",
+      subtitle: "告诉我们您的结构和兴趣。我们的团队将评估机构对话的最佳路径。",
+      name: "姓名", email: "邮箱", company: "公司", country: "国家",
+      investorType: "投资者类型", capital: "预估资金", interest: "主要兴趣",
+      message: "留言",
+      consent: "我理解此通讯仅为信息性质,不构成投资要约。",
+      submit: "提交请求",
+      sending: "发送中…",
+      success: "请求已收到。我们的团队将与您联系。",
+      error: "发送失败。请重试或直接发送邮件至 contact@hashrock.net。",
+      institutional: "机构联系方式",
+      audience: "受众",
+      audienceText: "本表格仅供参考,面向机构和合格客户。",
+      response: "响应时间",
+      responseText: "我们审核每个请求并亲自回复。",
+      investorTypes: ["请选择...", "机构投资者", "家族办公室", "自营交易台", "基金经理", "加密公司", "其他"],
+      capitals: ["请选择...", "低于 US$250k", "US$250k – US$1M", "US$1M – US$5M", "高于 US$5M"],
+      interests: ["请选择...", "SMA", "套利", "Funding 策略", "CEX/DEX 套利", "基础设施", "机构合作", "其他"]
+    },
+    footer: {
+      tagline: "系统化加密策略",
+      firm: "公司", platform: "平台", access: "访问",
+      terms: "条款", privacy: "隐私",
+      disclaimer: "HashRock 不向零售公众提供服务。本网站仅供参考,不构成投资建议、公开发行、申购邀请或回报承诺。数字资产涉及风险,包括资本损失。"
+    }
+  }
+};
+
+let CURRENT_LANG = localStorage.getItem('hashrock-lang') || 'en';
+
+function getNested(obj, path) {
+  return path.split('.').reduce((o, k) => (o && o[k] !== undefined ? o[k] : null), obj);
+}
+
+function applyTranslations(lang) {
+  const dict = I18N[lang];
+  if (!dict) return;
+
+  // Update <html lang="">
+  const htmlLang = { en: 'en', pt: 'pt-BR', es: 'es', zh: 'zh' };
+  document.documentElement.lang = htmlLang[lang];
+
+  // Text content
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const path = el.getAttribute('data-i18n');
+    const attr = el.getAttribute('data-i18n-attr');
+    const val = getNested(dict, path);
+    if (val !== null && typeof val === 'string') {
+      if (attr) el.setAttribute(attr, val);
+      else el.textContent = val;
+    }
+  });
+
+  // Select options
+  document.querySelectorAll('[data-i18n-select]').forEach(sel => {
+    const path = sel.getAttribute('data-i18n-select');
+    const list = getNested(dict, path);
+    if (Array.isArray(list)) {
+      // Preserve selected value if user already picked something
+      const currentValue = sel.value;
+      sel.innerHTML = list.map((opt, i) => {
+        // First option is placeholder: empty value + disabled so `required` rejects it
+        if (i === 0) {
+          return `<option value="" disabled selected>${opt}</option>`;
+        }
+        return `<option value="${opt}">${opt}</option>`;
+      }).join('');
+      // Try to restore previous selection if it still exists in the new list
+      if (currentValue && list.includes(currentValue)) {
+        sel.value = currentValue;
+      }
+    }
+  });
+
+  // Update lang dropdown button
+  const labels = { en: 'EN', pt: 'PT', es: 'ES', zh: '中' };
+  document.getElementById('langCurrent').textContent = labels[lang];
+
+  // Active state in lang menu
+  document.querySelectorAll('.lang-menu button').forEach(btn => {
+    btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+  });
+
+  CURRENT_LANG = lang;
+  localStorage.setItem('hashrock-lang', lang);
+}
+
+/* ========== INIT ========== */
+applyTranslations(CURRENT_LANG);
+
+// Theme
+const themeToggle = document.getElementById('themeToggle');
+themeToggle.addEventListener('click', () => {
+  const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+});
+
+// Lang dropdown
+const langWrap = document.getElementById('langWrap');
+const langBtn = document.getElementById('langBtn');
+langBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  langWrap.classList.toggle('open');
+  langBtn.setAttribute('aria-expanded', langWrap.classList.contains('open'));
+});
+document.addEventListener('click', () => {
+  langWrap.classList.remove('open');
+  langBtn.setAttribute('aria-expanded', 'false');
+});
+document.querySelectorAll('.lang-menu button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    applyTranslations(btn.getAttribute('data-lang'));
+    langWrap.classList.remove('open');
+  });
+});
+
+// Reveal on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('in');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Number count-up
+const easeOutCubic = t => 1 - Math.pow(1 - t, 3);
+function animateCount(el, target, duration, decimals, prefix, suffix) {
+  const start = performance.now();
+  function frame(now) {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = easeOutCubic(progress);
+    const current = target * eased;
+    el.textContent = prefix + current.toFixed(decimals) + suffix;
+    if (progress < 1) requestAnimationFrame(frame);
+    else el.textContent = prefix + target.toFixed(decimals) + suffix;
+  }
+  requestAnimationFrame(frame);
+}
+function parseNumberString(str) {
+  str = str.trim();
+  const match = str.match(/^([^\d\-\.]*)(-?\d+(?:\.\d+)?)(.*)$/);
+  if (!match) return null;
+  const numStr = match[2];
+  const decimals = numStr.includes('.') ? numStr.split('.')[1].length : 0;
+  return { prefix: match[1] || '', target: parseFloat(numStr), suffix: match[3] || '', decimals };
+}
+const countObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      const el = entry.target;
+      const percentSpan = el.querySelector('span');
+      if (percentSpan) {
+        const fullText = el.textContent.trim();
+        const spanText = percentSpan.textContent;
+        const numberPart = fullText.replace(spanText, '').trim();
+        const parsed = parseNumberString(numberPart);
+        if (parsed) {
+          const spanHTML = percentSpan.outerHTML;
+          const numberSpan = document.createElement('span');
+          numberSpan.textContent = parsed.prefix + '0' + (parsed.decimals > 0 ? '.' + '0'.repeat(parsed.decimals) : '') + parsed.suffix;
+          el.innerHTML = '';
+          el.appendChild(numberSpan);
+          el.insertAdjacentHTML('beforeend', spanHTML);
+          animateCount(numberSpan, parsed.target, 1600, parsed.decimals, parsed.prefix, parsed.suffix);
+        }
+      } else {
+        const parsed = parseNumberString(el.textContent.trim());
+        if (parsed) {
+          el.textContent = parsed.prefix + '0' + (parsed.decimals > 0 ? '.' + '0'.repeat(parsed.decimals) : '') + parsed.suffix;
+          animateCount(el, parsed.target, 1600, parsed.decimals, parsed.prefix, parsed.suffix);
+        }
+      }
+      countObserver.unobserve(el);
+    }
+  });
+}, { threshold: 0.4, rootMargin: '0px 0px -30px 0px' });
+document.querySelectorAll('.metric-value, .perf-stat-value, .terminal-apy-value').forEach(el => {
+  countObserver.observe(el);
+});
+
+// ===== Contact form submission (Web3Forms) =====
+const contactForm = document.getElementById('contactForm');
+const contactStatus = document.getElementById('contactStatus');
+const contactSubmit = document.getElementById('contactSubmit');
+
+if (contactForm) {
+  contactForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const t = I18N[CURRENT_LANG].contact;
+    const data = new FormData(contactForm);
+
+    // Loading state
+    contactStatus.className = 'form-status loading show';
+    contactStatus.textContent = t.sending || 'Sending…';
+    contactSubmit.disabled = true;
+
+    try {
+      const response = await fetch(contactForm.action, {
+        method: 'POST',
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      });
+
+      const json = await response.json().catch(() => ({ success: false, message: 'Invalid server response' }));
+
+      if (response.ok && json.success) {
+        contactStatus.className = 'form-status success show';
+        contactStatus.textContent = t.success;
+        contactForm.reset();
+        // Re-aplica traduções para restaurar os placeholders dos selects
+        applyTranslations(CURRENT_LANG);
+      } else {
+        contactStatus.className = 'form-status error show';
+        contactStatus.textContent = json.message || t.error || 'Error sending. Please try again.';
+      }
+    } catch (err) {
+      contactStatus.className = 'form-status error show';
+      contactStatus.textContent = t.error || 'Connection error. Please try again or email us directly at contact@hashrock.net';
+    } finally {
+      contactSubmit.disabled = false;
+    }
+  });
+}
+
+// ===== Animate NAV chart on scroll =====
+const navChartCard = document.getElementById('navChartCard');
+const navLinePath = document.getElementById('navLinePath');
+const navAreaClipRect = document.getElementById('navAreaClipRect');
+const navEndDot = document.getElementById('navEndDot');
+const chartPillValue = document.querySelector('.chart-pill-value');
+
+if (navChartCard && navLinePath && navAreaClipRect) {
+  // Mede o comprimento real do path pra fazer o dasharray correto
+  const totalLength = navLinePath.getTotalLength();
+  navLinePath.style.setProperty('--line-length', totalLength);
+  navLinePath.style.strokeDasharray = totalLength;
+  navLinePath.style.strokeDashoffset = totalLength;
+
+  const chartObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        // Trigger CSS animations
+        navChartCard.classList.add('animated');
+        // Anima clip da área crescendo de 0 -> 600
+        navAreaClipRect.setAttribute('width', '600');
+        // Anima ponto crescer pra raio 3 ao final do desenho
+        setTimeout(() => {
+          navEndDot.setAttribute('r', '3');
+        }, 2200);
+        // Contagem do +58.4%
+        if (chartPillValue) {
+          const start = performance.now();
+          const target = 58.4;
+          const duration = 2400;
+          function tick(now) {
+            const t = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - t, 3);
+            const val = (target * eased).toFixed(1);
+            chartPillValue.textContent = '+' + val + '%';
+            if (t < 1) requestAnimationFrame(tick);
+          }
+          chartPillValue.textContent = '+0.0%';
+          requestAnimationFrame(tick);
+        }
+        chartObserver.unobserve(navChartCard);
+      }
+    });
+  }, { threshold: 0.3 });
+  chartObserver.observe(navChartCard);
+}
+</script>
+
+</body>
+</html>
